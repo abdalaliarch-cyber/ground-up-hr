@@ -178,10 +178,12 @@ create or replace function public.gu_first_top(p_username text, p_name text) ret
 language plpgsql security definer set search_path = public as $$
 declare uid uuid; roles jsonb;
 begin
-  select id into uid from auth.users where email = lower(p_username) || '@staff.groundupuae.com';
+  -- Accepts a username (looks up username@staff.groundupuae.com) or a full email.
+  select id into uid from auth.users where email = case when position('@' in p_username) > 0
+    then lower(p_username) else lower(p_username) || '@staff.groundupuae.com' end;
   if uid is null then return 'No user with that username. Create it first in Authentication > Users.'; end if;
   insert into profiles (id, username, name, is_admin, active, must_change)
-    values (uid, lower(p_username), p_name, true, true, false)
+    values (uid, split_part(lower(p_username), '@', 1), p_name, true, true, false)
     on conflict (id) do update set is_admin = true, active = true, name = excluded.name;
   select data into roles from docs where path = 'cfg/roles';
   roles := coalesce(roles, '{"users":{},"depts":[]}'::jsonb);
