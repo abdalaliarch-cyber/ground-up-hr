@@ -1,0 +1,23 @@
+{
+  "Sign out": "تسجيل الخروج",
+  "Change password": "تغيير كلمة المرور",
+  "Only managers can see this tab.": "هذا القسم للمديرين فقط.",
+  "Staff logins": "حسابات الموظفين",
+  "Create a username and password for each employee and manager. They change the password the first time they sign in. Then link the login in the employee record (Job details, Notice board account).": "أنشئ اسم مستخدم وكلمة مرور لكل موظف ومدير. يغيّر كل شخص كلمة المرور عند أول تسجيل دخول. ثم اربط الحساب في سجل الموظف (بيانات الوظيفة، حساب لوحة الإعلانات).",
+  "Full name": "الاسم الكامل",
+  "Username": "اسم المستخدم",
+  "Starting password": "كلمة المرور الأولى",
+  "New": "جديدة",
+  "Access": "الصلاحية",
+  "Employee (no manager access)": "موظف (بدون صلاحيات مدير)",
+  "Create login": "إنشاء حساب",
+  "Last sign-in": "آخر تسجيل دخول",
+  "Reset password": "إعادة تعيين كلمة المرور",
+  "Switch off": "إيقاف",
+  "Switch on": "تفعيل",
+  "Switched off": "متوقف",
+  "Password not set yet": "لم تُعيَّن كلمة المرور بعد",
+  "Never": "أبداً",
+  "No logins yet.": "لا توجد حسابات بعد.",
+  "Change a manager's level (Line manager, Head of Department, Top Management) in Management levels above.": "غيّر مستوى المدير (مدير مباشر، رئيس قسم، إدارة عليا) من المستويات الإدارية أعلاه."
+}
