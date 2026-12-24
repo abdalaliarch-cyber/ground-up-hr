@@ -104,6 +104,8 @@ grant select, insert, update, delete on public.docs to authenticated;
 grant select on public.profiles to authenticated;
 revoke all on public.docs, public.profiles, public.rules from anon;
 revoke all on public.rules from authenticated;
+grant usage on schema public to service_role;
+grant all on public.docs, public.profiles, public.rules to service_role;
 
 -- ============ 3. Row security ============
 alter table public.docs     enable row level security;
