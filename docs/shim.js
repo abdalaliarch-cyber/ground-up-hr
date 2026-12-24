@@ -216,7 +216,7 @@
 #gu-login .brand{display:inline-block;width:200px;height:36px;overflow:hidden;align-self:flex-start;margin-bottom:6px;direction:ltr}#gu-login .brand img{height:150px;width:auto;margin:-63.5px 0 0 -40.6px;display:block;filter:brightness(.62) contrast(1.4)}#gu-login h1{font-size:22px;margin:0}#gu-login p{margin:0;color:var(--mut,#777);font-size:14px}
 #gu-login label{display:flex;flex-direction:column;gap:6px;font-size:14px}#gu-login input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:var(--con,#fafafa);color:inherit}
 #gu-login button{font:inherit;font-weight:600;padding:13px;border:0;border-radius:14px;background:#0a7cff;color:#fff;cursor:pointer}#gu-login button[disabled]{opacity:.6}
-#gu-login .msg{color:#c62828;min-height:1.2em;font-size:14px}#gu-login .lang{align-self:flex-end;background:none;color:inherit;padding:4px 8px;font-weight:500;border:1px solid rgba(0,0,0,.15);border-radius:10px}
+#gu-login .msg{color:#c62828;min-height:1.2em;font-size:14px}#gu-login .msg.ok{color:#2e7d32}#gu-login button.link{background:none;color:#0a7cff;font-weight:500;padding:4px}#gu-login .lang{align-self:flex-end;background:none;color:inherit;padding:4px 8px;font-weight:500;border:1px solid rgba(0,0,0,.15);border-radius:10px}
 .gu-hdr{margin-inline-start:6px}`;
   function screen(kind, msg) {
     let box = $('gu-login');
@@ -228,14 +228,21 @@
       box.innerHTML = `<form id="gu-lf" autocomplete="on">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>Ground Up HR</h1><p>${t('Sign in with the username and password HR gave you.', 'سجّل الدخول باسم المستخدم وكلمة المرور من الموارد البشرية.')}</p>
 <label>${t('Username', 'اسم المستخدم')}<input id="gu-u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>${t('Password', 'كلمة المرور')}<input id="gu-p" name="password" type="password" autocomplete="current-password" required></label>
-<button id="gu-go">${t('Sign in', 'تسجيل الدخول')}</button><div class="msg" role="alert">${esc(msg || '')}</div><p>${t('Forgot your password? Ask HR to reset it.', 'نسيت كلمة المرور؟ اطلب من الموارد البشرية إعادة تعيينها.')}</p></form>`;
+<button id="gu-go">${t('Sign in', 'تسجيل الدخول')}</button><div class="msg" role="alert">${esc(msg || '')}</div><button type="button" class="link" data-gf>${t('Forgot password?', 'نسيت كلمة المرور؟')}</button></form>`;
       $('gu-u').focus();
+    } else if (kind === 'forgot') {
+      box.innerHTML = `<form id="gu-ff">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${t('Forgot password', 'نسيت كلمة المرور')}</h1><p>${t('Type your username. HR will reset your password to the company starting password. Then sign in with it and choose a new one.', 'اكتب اسم المستخدم. ستعيد الموارد البشرية كلمة مرورك إلى كلمة المرور الأولى للشركة. ثم سجّل الدخول بها واختر كلمة جديدة.')}</p>
+<label>${t('Username', 'اسم المستخدم')}<input id="gu-fu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<button id="gu-fgo">${t('Send to HR', 'إرسال إلى الموارد البشرية')}</button><div class="msg ok" role="status">${esc(msg || '')}</div><button type="button" class="link" data-gb>${t('Back to sign in', 'العودة لتسجيل الدخول')}</button></form>`;
+      $('gu-fu').focus();
     } else if (kind === 'change') {
-      box.innerHTML = `<form id="gu-cf">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${t('Choose your password', 'اختر كلمة المرور')}</h1><p>${t('Hello', 'مرحباً')} ${esc(profile?.name || '')}. ${t('Please set a new password that only you know (at least 8 characters).', 'يرجى تعيين كلمة مرور جديدة تعرفها أنت فقط (8 أحرف على الأقل).')}</p>
-<label>${t('New password', 'كلمة المرور الجديدة')}<input id="gu-n1" type="password" autocomplete="new-password" minlength="8" required></label>
-<label>${t('Type it again', 'أعد كتابتها')}<input id="gu-n2" type="password" autocomplete="new-password" minlength="8" required></label>
-<button>${t('Save and continue', 'حفظ ومتابعة')}</button><div class="msg" role="alert">${esc(msg || '')}</div>${kind === 'change' && profile && !profile.must_change ? `<button type="button" data-gx style="background:none;color:inherit;font-weight:500">${t('Cancel', 'إلغاء')}</button>` : ''}</form>`;
-      $('gu-n1').focus();
+      const first = !!profile?.must_change, staff = String(session?.user?.email || '').endsWith('@' + DOMAIN);
+      box.innerHTML = `<form id="gu-cf">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${first ? t('Set up your login', 'إعداد حسابك') : t('My login', 'حسابي')}</h1><p>${t('Hello', 'مرحباً')} ${esc(profile?.name || '')}. ${first ? t('Choose your own password (at least 8 characters).', 'اختر كلمة مرور خاصة بك (8 أحرف على الأقل).') + (staff ? ' ' + t('You can also change your username.', 'يمكنك أيضاً تغيير اسم المستخدم.') : '') : t('Change your username or password. Leave the password empty to keep it.', 'غيّر اسم المستخدم أو كلمة المرور. اترك كلمة المرور فارغة للإبقاء عليها.')}</p>
+${staff ? `<label>${t('Username', 'اسم المستخدم')}<input id="gu-nu" value="${esc(profile?.username || '')}" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>` : `<p>${t('You sign in with', 'تسجّل الدخول بـ')} <b translate="no">${esc(session?.user?.email || '')}</b></p>`}
+<label>${t('New password', 'كلمة المرور الجديدة')}<input id="gu-n1" type="password" autocomplete="new-password" minlength="8" ${first ? 'required' : ''}></label>
+<label>${t('Type it again', 'أعد كتابتها')}<input id="gu-n2" type="password" autocomplete="new-password" minlength="8" ${first ? 'required' : ''}></label>
+<button>${first ? t('Save and continue', 'حفظ ومتابعة') : t('Save', 'حفظ')}</button><div class="msg" role="alert">${esc(msg || '')}</div>${!first ? `<button type="button" class="link" data-gx>${t('Cancel', 'إلغاء')}</button>` : ''}</form>`;
+      ($('gu-nu') || $('gu-n1')).focus();
     }
   }
   const closeScreen = () => $('gu-login')?.remove();
@@ -243,7 +250,15 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-gl]')) { try { localStorage.setItem('gu-lang', AR() ? 'en' : 'ar'); } catch {} document.documentElement.lang = AR() ? 'en' : 'ar'; document.documentElement.dir = AR() ? 'rtl' : 'ltr'; screen(lastKind); }
     if (e.target.closest('[data-gx]')) closeScreen();
+    if (e.target.closest('[data-gf]')) { lastKind = 'forgot'; screen('forgot'); }
+    if (e.target.closest('[data-gb]')) { lastKind = 'login'; screen('login'); }
   });
+  const hrCall = async body => {
+    const { data, error } = await sb.functions.invoke('hr-users', { body });
+    if (error) { let m = error.message; try { m = (await error.context.json()).error || m; } catch {} throw new Error(m); }
+    if (data?.error) throw new Error(data.error);
+    return data;
+  };
   document.addEventListener('submit', async e => {
     if (e.target.id === 'gu-lf') {
       e.preventDefault(); const b = $('gu-go'); b.disabled = true;
@@ -252,13 +267,32 @@
       if (error) { b.disabled = false; e.target.querySelector('.msg').textContent = /banned/i.test(error.message) ? t('This login is switched off. Contact HR.', 'تم إيقاف هذا الحساب. تواصل مع الموارد البشرية.') : t('Wrong username or password.', 'اسم المستخدم أو كلمة المرور غير صحيحة.'); return; }
       return; // continues in onAuthStateChange
     }
+    if (e.target.id === 'gu-ff') {
+      e.preventDefault(); const b = $('gu-fgo'), m = e.target.querySelector('.msg'); b.disabled = true;
+      try {
+        await hrCall({ action: 'forgot', username: $('gu-fu').value.trim().toLowerCase() });
+        m.className = 'msg ok'; m.textContent = t('Sent. HR will reset your password to the company starting password. Ask them when it is done.', 'تم الإرسال. ستعيد الموارد البشرية كلمة مرورك إلى كلمة المرور الأولى للشركة. اسألهم عند الانتهاء.');
+      } catch { m.className = 'msg'; m.textContent = t('Could not send. Check your internet, or call HR.', 'تعذّر الإرسال. تحقق من الإنترنت أو اتصل بالموارد البشرية.'); b.disabled = false; }
+      return;
+    }
     if (e.target.id === 'gu-cf') {
       e.preventDefault(); const m = e.target.querySelector('.msg'), a = $('gu-n1').value, b2 = $('gu-n2').value;
+      const nu = $('gu-nu') ? $('gu-nu').value.trim().toLowerCase() : null;
+      const was = profile.must_change, done = [];
       if (a !== b2) { m.textContent = t('The two passwords do not match.', 'كلمتا المرور غير متطابقتين.'); return; }
-      const { error } = await sb.auth.updateUser({ password: a });
-      if (error) { m.textContent = /same|different/i.test(error.message) ? t('Choose a different password from the old one.', 'اختر كلمة مرور مختلفة عن القديمة.') : error.message; return; }
-      await sb.rpc('password_changed'); const was = profile.must_change; profile.must_change = false; closeScreen();
-      if (was) go(); else alert(t('Password changed.', 'تم تغيير كلمة المرور.'));
+      if (a && a.length < 8) { m.textContent = t('The password must be at least 8 characters.', 'يجب أن تكون كلمة المرور 8 أحرف على الأقل.'); return; }
+      if (nu !== null && nu !== profile.username) {
+        if (!/^[a-z0-9._-]{3,32}$/.test(nu)) { m.textContent = t('Username: 3 to 32 letters, numbers, dots, dashes or underscores, no spaces.', 'اسم المستخدم: من 3 إلى 32 حرفاً أو رقماً أو نقطة أو شرطة، بدون مسافات.'); return; }
+        try { await hrCall({ action: 'rename_self', username: nu }); profile.username = nu; done.push(t('username', 'اسم المستخدم')); }
+        catch (x) { m.textContent = /taken/i.test(x.message) ? t('That username is already taken. Try another.', 'اسم المستخدم مستخدم بالفعل. جرّب غيره.') : x.message; return; }
+      }
+      if (a) {
+        const { error } = await sb.auth.updateUser({ password: a });
+        if (error) { m.textContent = /same|different/i.test(error.message) ? t('Choose a different password from the old one.', 'اختر كلمة مرور مختلفة عن القديمة.') : error.message; return; }
+        await sb.rpc('password_changed'); profile.must_change = false; done.push(t('password', 'كلمة المرور'));
+      }
+      closeScreen();
+      if (was) go(); else if (done.length) alert(t('Saved: ', 'تم الحفظ: ') + done.join(t(' and ', ' و')) + (nu && done.length && nu === profile.username ? '\n' + t('Sign in next time with username: ', 'سجّل الدخول في المرة القادمة باسم المستخدم: ') + nu : ''));
     }
   });
 
@@ -282,7 +316,7 @@
   function headerButtons() {
     const host = $('ren')?.parentNode || document.querySelector('header'); if (!host || $('gu-out')) return;
     const mk = (id, txt) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn g s gu-hdr'; b.textContent = txt; host.appendChild(b); return b; };
-    mk('gu-pw', 'Change password').addEventListener('click', () => { lastKind = 'change'; screen('change'); });
+    mk('gu-pw', 'My login').addEventListener('click', () => { lastKind = 'change'; screen('change'); });
     mk('gu-out', 'Sign out').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
   }
 

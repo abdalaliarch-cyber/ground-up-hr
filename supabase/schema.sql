@@ -36,6 +36,7 @@ create table if not exists public.rules (
 truncate public.rules;
 insert into public.rules (col, self, rd, wr) values
   ('notices',  false, 'view',  'admin'),
+  ('pwreq',    false, 'top',   'top'),
   ('acks',     false, 'view',  'top'),   ('acks',     true, 'view', 'interact'),
   ('workers',  false, 'admin', 'admin'),
   ('att',      false, 'admin', 'top'),   ('att',      true, 'view', 'interact'),
@@ -104,6 +105,11 @@ grant select, insert, update, delete on public.docs to authenticated;
 grant select on public.profiles to authenticated;
 revoke all on public.docs, public.profiles, public.rules from anon;
 revoke all on public.rules from authenticated;
+-- Private settings (the company starting password). Only the staff-login tool (server role) can read it.
+create table if not exists public.gu_settings (k text primary key, v text not null);
+alter table public.gu_settings enable row level security;
+revoke all on public.gu_settings from anon, authenticated;
+grant all on public.gu_settings to service_role;
 grant usage on schema public to service_role;
 grant all on public.docs, public.profiles, public.rules to service_role;
 
