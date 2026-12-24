@@ -53,5 +53,11 @@
  "Enter the full name.": "أدخل الاسم الكامل.",
  "Could not save. Check your connection and try again.": "تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.",
  "Only management can see this tab.": "الإدارة فقط يمكنها رؤية هذا القسم.",
- "Staff portal": "بوابة الموظفين"
+ "Staff portal": "بوابة الموظفين",
+ "Manager (all employees)": "مدير (جميع الموظفين)",
+ "Manager portal": "بوابة المدير",
+ "Approvals, employees and attendance for the whole company.": "الموافقات والموظفون والحضور للشركة بأكملها.",
+ "You see all employees.": "ترى جميع الموظفين.",
+ "Employees today": "الموظفون اليوم",
+ "No employees yet.": "لا يوجد موظفون بعد."
 }
