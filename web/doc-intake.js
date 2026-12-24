@@ -50,7 +50,7 @@
   };
   const title = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
   const names = s => {
-    s = toL(s).replace(/[<KCLE]{3,}$/, '').replace(/<+$/, '');
+    s = toL(s).replace(/<[<KCLE]*$/, '').replace(/[KL]{4,}$/, '');
     const [sur, ...rest] = s.split('<<');
     const given = rest.join(' ').replace(/</g, ' ').trim(), last = (sur || '').replace(/</g, ' ').trim();
     return title([given, last].filter(Boolean).join(' ').replace(/\s+/g, ' '));
