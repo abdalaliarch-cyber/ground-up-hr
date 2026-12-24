@@ -236,7 +236,8 @@ G.info=(u,extra=[])=>{const w=G.w(u),R=U(),t=new Date();
   return`<aside class="einfo"><h3>${e(w.name||'Employee')}</h3>${rows(R2)}${extra.length?'<hr>'+rows(extra):''}</aside>`;};
 return G;})();
 (async()=>{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!user)return;
-  GU.db=db;GU.me=await user.id();GU.admin=!!(await user.canEdit());if(!GU.admin){dispatchEvent(new Event('gu-scope'));return;}
+  GU.db=db;GU.me=await user.id();GU.admin=!!(await user.canEdit());
+  db.doc('pub/depts').onSnapshot(s=>{GU.pubDepts=(s.exists&&s.data()?.list)||[];dispatchEvent(new Event('gu-depts'));},()=>{});if(!GU.admin){dispatchEvent(new Event('gu-scope'));return;}
   const fire=()=>dispatchEvent(new Event('gu-scope'));let tried=false;
   db.doc('cfg/roles').onSnapshot(async s=>{const d=s.exists?s.data():{};GU.roles={users:d.users||{},depts:d.depts||[]};GU.ready=true;fire();
     if(!s.metadata?.fromCache&&!GU.roles.users[GU.me]&&!tried){tried=true;const p=await user.me().catch(()=>null);
@@ -1218,7 +1219,10 @@ const blob=id=>'/_blob/'+encodeURIComponent(id);
 const TR=['','Labourer','Mason','Carpenter','Steel fixer','Electrician','Plumber','Painter','Welder','Scaffolder','Driver','Equipment operator','Foreman','Engineer','Supervisor','Safety officer','Admin','Other'];
 const VS=['','Outside the UAE','Visit visa','Employment visa (current employer)','Residence visa (family)','Cancelled / in grace period','Other'];
 /* existing employee: [name,label,type,required] */
-const RF=[['name','Full name','text',1],['phone','Mobile phone','tel',1],['email','Email','email'],['nationality','Nationality','text',1],['dob','Date of birth','date'],['trade','Trade',TR,1],['site','Site / project','text'],['emName','Emergency contact name','text'],['emPhone','Emergency phone','tel']];
+/* departments an employee can pick when registering (kept in step by Top Management and HR) */
+const DEPTS=['','Management'];
+addEventListener('gu-depts',()=>{DEPTS.splice(0,DEPTS.length,'',...(GU.pubDepts||[]),'Management');for(const s of document.querySelectorAll('#regin select[name=dept]')){const v=s.value;s.innerHTML=DEPTS.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');s.value=DEPTS.includes(v)?v:'';}});
+const RF=[['name','Full name','text',1],['phone','Mobile phone','tel',1],['email','Email','email'],['nationality','Nationality','text',1],['dob','Date of birth','date'],['trade','Trade',TR,1],['dept','Department',DEPTS,1],['site','Site / project','text'],['emName','Emergency contact name','text'],['emPhone','Emergency phone','tel']];
 const RD=[['passport','Passport','passNo','passExp',1],['id','National ID','idNo','idExp',1],['visa','Visa / work permit','visaNo','visaExp']];
 /* job applicant */
 const CF=[['name','Full name','text',1],['phone','Mobile phone','tel',1],['email','Email','email',1],['nationality','Nationality','text',1],['position','Position applied for',TR,1],['expYears','Years of experience','number',1],['location','Current location (city, country)','text',1],['visaStatus','Visa status',VS,1],['avail','Available to start','date']];
@@ -1304,8 +1308,8 @@ function rRev(){
     const match=ws.find(w=>!w.account&&((r.phone&&w.phone&&w.phone.replace(/\D/g,'')===r.phone.replace(/\D/g,''))||(r.name&&w.name&&w.name.trim().toLowerCase()===r.name.trim().toLowerCase())));
     const opts=`<option value="">Create a new worker record</option>${ws.filter(w=>!w.account).map(w=>`<option value="${esc(w.id)}" ${match&&match.id===w.id?'selected':''}>Add to: ${esc(w.name||'Unnamed')}</option>`).join('')}`;
     const ph=Object.entries(r.photos||{});
-    return`<li style="display:block"><div class="act" style="justify-content:space-between"><span><span class="pill">Employee registration</span> <b>${esc(r.name||'Unnamed')}</b></span><span class="ok">${esc([r.trade,r.site,r.phone].filter(Boolean).join(' · '))}</span></div>
-    ${kv([['Nationality',esc(r.nationality)],['Date of birth',r.dob?fD(r.dob):''],['Email',esc(r.email)],['Emergency contact',esc([r.emName,r.emPhone].filter(Boolean).join(' · '))],...RD.map(x=>[x[1],[esc(r[x[2]]||''),r[x[3]]?'Expires '+fD(r[x[3]]):''].filter(Boolean).join(' · ')])])}
+    return`<li style="display:block"><div class="act" style="justify-content:space-between"><span><span class="pill">Employee registration</span> <b>${esc(r.name||'Unnamed')}</b></span><span class="ok">${esc([r.trade,r.dept,r.site,r.phone].filter(Boolean).join(' · '))}</span></div>
+    ${kv([['Department',esc(r.dept)],['Nationality',esc(r.nationality)],['Date of birth',r.dob?fD(r.dob):''],['Email',esc(r.email)],['Emergency contact',esc([r.emName,r.emPhone].filter(Boolean).join(' · '))],...RD.map(x=>[x[1],[esc(r[x[2]]||''),r[x[3]]?'Expires '+fD(r[x[3]]):''].filter(Boolean).join(' · ')])])}
     ${ph.length?`<div class="phs" style="margin-bottom:10px">${ph.map(([k,v])=>`<figure><img src="${blob(v)}" alt="" data-zoom><figcaption>${esc((RD.find(x=>x[0]==k)||[0,k])[1])}</figcaption></figure>`).join('')}</div>`:''}${miss}
     <div class="act"><select class="rto" data-u="${esc(u)}" aria-label="Worker record" ${GU.top()&&st.mine?'':'hidden'}>${opts}</select>${nb}</div></li>`;}).join('');
 }
@@ -1835,6 +1839,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 for(const id of ['dlw','qhist','qcf'])document.getElementById(id)?.closest('.card')?.classList.add('toponly');
 document.getElementById('padm')?.classList.add('toponly');document.querySelector('#ov [data-go="pay"]')?.classList.add('toponly');
 const save=async o=>GU.db.doc('cfg/roles').update(o);
+/* keep the public department list (used by the sign-up form) in step with Management levels */
+const pubSync=()=>{if(GU.top()&&GU.db&&GU.pubDepts&&JSON.stringify(GU.pubDepts)!==JSON.stringify(GU.roles.depts)){GU.pubDepts=[...GU.roles.depts];GU.db.doc('pub/depts').set({list:GU.pubDepts}).catch(()=>{});}};
+addEventListener('gu-scope',pubSync);addEventListener('gu-depts',pubSync);
 function r(){
   const top=GU.admin&&GU.top(),tb=document.querySelector('.tab[data-t="mgmt"]');
   document.documentElement.classList.toggle('gutop',!GU.admin||top);

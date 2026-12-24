@@ -36,6 +36,7 @@ create table if not exists public.rules (
 truncate public.rules;
 insert into public.rules (col, self, rd, wr) values
   ('notices',  false, 'view',  'admin'),
+  ('pub',      false, 'view',  'top'),     -- lists every signed-in person may read (departments)
   ('pwreq',    false, 'top',   'top'),
   ('acks',     false, 'view',  'top'),   ('acks',     true, 'view', 'interact'),
   ('workers',  false, 'admin', 'admin'),
