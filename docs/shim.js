@@ -215,8 +215,8 @@
 #gu-login form{width:min(380px,100%);background:var(--card,#fff);border-radius:22px;padding:28px 24px;box-shadow:0 20px 50px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:12px}
 #gu-login .brand{display:inline-block;width:200px;height:36px;overflow:hidden;align-self:flex-start;margin-bottom:6px;direction:ltr}#gu-login .brand img{height:150px;width:auto;margin:-63.5px 0 0 -40.6px;display:block;filter:brightness(.62) contrast(1.4)}#gu-login h1{font-size:22px;margin:0}#gu-login p{margin:0;color:var(--mut,#777);font-size:14px}
 #gu-login label{display:flex;flex-direction:column;gap:6px;font-size:14px}#gu-login input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:var(--con,#fafafa);color:inherit}
-#gu-login button{font:inherit;font-weight:600;padding:13px;border:0;border-radius:14px;background:#0a7cff;color:#fff;cursor:pointer}#gu-login button[disabled]{opacity:.6}
-#gu-login .msg{color:#c62828;min-height:1.2em;font-size:14px}#gu-login .msg.ok{color:#2e7d32}#gu-login button.link{background:none;color:#0a7cff;font-weight:500;padding:4px}#gu-login .lang{align-self:flex-end;background:none;color:inherit;padding:4px 8px;font-weight:500;border:1px solid rgba(0,0,0,.15);border-radius:10px}
+#gu-login button{font:inherit;font-weight:600;padding:13px;border:0;border-radius:14px;background:#7a6a4c;color:#fff;cursor:pointer}#gu-login button[disabled]{opacity:.6}
+#gu-login .msg{color:#c62828;min-height:1.2em;font-size:14px}#gu-login .msg.ok{color:#2e7d32}#gu-login button.link{background:none;color:#7a6a4c;font-weight:500;padding:4px}#gu-login .lang{align-self:flex-end;background:none;color:inherit;padding:4px 8px;font-weight:500;border:1px solid rgba(0,0,0,.15);border-radius:10px}
 .gu-hdr{margin-inline-start:6px}`;
   function screen(kind, msg) {
     let box = $('gu-login');
