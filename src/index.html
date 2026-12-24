@@ -2191,9 +2191,9 @@ setInterval(()=>{rHome();},60000);
  $('dclose').addEventListener('click',()=>{set(false);btn.focus();});$('scrim').addEventListener('click',()=>set(false));
  addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('menuopen')){set(false);btn.focus();}});
  document.addEventListener('click',e=>{if(e.target.closest('#drawer .tab')){set(false);scrollTo({top:0,behavior:'smooth'});}});
- const sync=()=>{const s=tabs?.querySelector('[aria-selected="true"]');const t=s&&!tabs.hidden?s.textContent.replace(/\d+$/,'').trim():'';$('menulbl').textContent=t||'Menu';
-   const b=$('badge'),n=[...(tabs?.querySelectorAll('.tab[data-count]')||[])].some(x=>x.dataset.count&&!x.hidden);$('menudot').hidden=!((b&&!b.hidden)||n);};
- new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','data-count']});sync();}
+ const sync=()=>{const s=tabs?.querySelector('[aria-selected="true"]');const t=s&&!tabs.hidden?s.textContent.replace(/\d+$/,'').trim():'';const L=$('menulbl'),lt=t||'Menu';if(L.textContent!==lt)L.textContent=lt;
+   const b=$('badge'),n=[...(tabs?.querySelectorAll('.tab[data-count]')||[])].some(x=>x.dataset.count&&!x.hidden);const hd=!((b&&!b.hidden)||n),D=$('menudot');if(D.hidden!==hd)D.hidden=hd;};
+ let q=0;new MutationObserver(ms=>{if(q||ms.every(m=>m.target.id==='menudot'))return;q=requestAnimationFrame(()=>{q=0;sync();});}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','data-count']});sync();}
 </script>
 </body>
 </html>
