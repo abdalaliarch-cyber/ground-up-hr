@@ -192,6 +192,38 @@ footer{background:transparent!important;color:var(--mut)!important;border-top:1p
 .qbody{font:inherit;line-height:1.5}
 html.wkr #bell,html.wkr #rem,html.wkr #drem,html.wkr #remhow{display:none!important}
 .noupnote{display:none}html.noup .noupnote{display:block}
+/* ---------- polish: minimal iOS look in the logo's sand ---------- */
+:root{--sh:0 1px 2px light-dark(rgba(60,48,28,.05),rgba(0,0,0,.3)),0 12px 32px light-dark(rgba(60,48,28,.08),rgba(0,0,0,.35));--hi:inset 0 1px 0 light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.08),rgba(118,118,128,.18))}
+body{background-image:radial-gradient(70vw 60vh at 0% 0%,light-dark(rgba(217,208,193,.55),rgba(217,208,193,.10)),transparent 70%),radial-gradient(55vw 55vh at 100% 15%,light-dark(rgba(196,178,146,.22),rgba(160,140,105,.10)),transparent 70%),radial-gradient(60vw 50vh at 40% 60%,light-dark(rgba(255,255,255,.55),rgba(217,208,193,.04)),transparent 70%),radial-gradient(70vw 55vh at 60% 100%,light-dark(rgba(217,208,193,.38),rgba(217,208,193,.07)),transparent 70%)}
+::selection{background:light-dark(rgba(217,208,193,.7),rgba(217,208,193,.35))}
+h1{font-size:clamp(28px,4.2vw,38px);letter-spacing:-.03em;line-height:1.08}
+.sub{font-size:15px;line-height:1.45}
+.card,.n,aside .box,.wc,.fs,.empty,.rem{border-radius:22px;box-shadow:var(--hi),var(--sh);transition:box-shadow .2s,transform .2s,background .2s}
+.card h2{font-size:18px;letter-spacing:-.015em}
+.n.u{box-shadow:inset 4px 0 0 var(--acc),var(--hi),var(--sh)}.n.od{box-shadow:inset 4px 0 0 var(--r),var(--hi),var(--sh)}
+header{box-shadow:0 1px 0 var(--line);border:0}
+.btn{min-height:44px;border-radius:12px;letter-spacing:-.005em;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px light-dark(rgba(122,106,76,.22),rgba(0,0,0,.25));transition:transform .12s,filter .15s,box-shadow .15s,background .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn.s{min-height:36px;border-radius:10px}
+.btn.g{box-shadow:none}.btn.g:hover{filter:none}
+input,textarea,select{min-height:44px;border:1px solid transparent;background:var(--fill2);transition:background .15s,box-shadow .15s,border-color .15s}
+input:hover,textarea:hover,select:hover{background:var(--fill)}
+input:focus,textarea:focus,select:focus{background:light-dark(#fff,rgba(44,41,36,.9));border-color:var(--acc)}
+input[type=checkbox],input[type=radio]{min-height:0;accent-color:var(--acc)}
+.tabs,.seg{background:var(--fill);border-radius:14px;padding:4px}
+.tab,.seg button{color:var(--mut);border-radius:10px;transition:background .2s,color .2s,box-shadow .2s}
+.tab:hover:not([aria-selected=true]),.seg button:hover:not([aria-pressed=true]){color:var(--ink)}
+.tab[aria-selected=true],.seg button[aria-pressed=true],html[data-role] .tab[aria-selected=true]{background:light-dark(#fff,rgba(92,86,77,.85));color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.10),0 1px 1px rgba(0,0,0,.04)}
+.chip{background:var(--fill);transition:background .15s,color .15s}
+th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+td,th{padding-block:11px}
+tbody tr{transition:background .15s}tbody tr:hover td{background:light-dark(rgba(217,208,193,.18),rgba(217,208,193,.05))}
+.pill{font-size:12.5px;padding:3px 10px;letter-spacing:.01em}
+.pill.ok{background:var(--fill)}
+.wc:hover{transform:translateY(-2px);box-shadow:var(--hi),0 2px 4px light-dark(rgba(60,48,28,.06),rgba(0,0,0,.3)),0 18px 40px light-dark(rgba(60,48,28,.12),rgba(0,0,0,.4))}
+.ovc:hover{transform:translateY(-2px)}
+*{scrollbar-width:thin;scrollbar-color:light-dark(rgba(80,68,48,.25),rgba(217,208,193,.2)) transparent}
+@media(prefers-reduced-motion:reduce){.card,.wc,.tab,.btn,input{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>document.documentElement.classList.add('wkr');{let m='light';try{m=localStorage.getItem('gu-mode')||'light'}catch{}document.documentElement.dataset.mode=m;}</script>
