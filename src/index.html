@@ -192,6 +192,32 @@ footer{background:transparent!important;color:var(--mut)!important;border-top:1p
 .qbody{font:inherit;line-height:1.5}
 html.wkr #bell,html.wkr #rem,html.wkr #drem,html.wkr #remhow{display:none!important}
 .noupnote{display:none}html.noup .noupnote{display:block}
+
+/* ---------- side menu (☰) ---------- */
+#menubtn{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-weight:600;font-size:15px;padding:8px 14px 8px 12px;min-height:42px;border-radius:999px;cursor:pointer;position:relative;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:background .15s,transform .12s}
+#menubtn:hover{background:light-dark(rgba(118,118,128,.18),rgba(118,118,128,.32))}#menubtn:active{transform:scale(.97)}
+#menubtn .bars{width:18px;height:12px;display:inline-grid;align-content:space-between}#menubtn .bars i{display:block;height:2px;border-radius:2px;background:currentColor}
+#menubtn .dot{position:absolute;top:4px;inset-inline-end:4px;min-width:9px;height:9px;border-radius:999px;background:var(--r);box-shadow:0 0 0 2px var(--bg)}
+#menulbl{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .hr{display:none}
+#scrim{position:fixed;inset:0;z-index:55;background:rgba(20,16,10,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+#drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:56;width:min(340px,88vw);overflow-y:auto;padding:18px 16px 28px;background:light-dark(rgba(252,250,246,.82),rgba(30,28,24,.82));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border-inline-start:1px solid var(--gb);box-shadow:-20px 0 50px light-dark(rgba(60,48,28,.14),rgba(0,0,0,.5));transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+:root[dir=rtl] #drawer{transform:translateX(-105%)}
+html.menuopen #drawer{transform:none;visibility:visible}html.menuopen #scrim{opacity:1;pointer-events:auto}
+#drawer .dtop{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px}#drawer .dtop b{font-size:20px;letter-spacing:-.02em}
+#dclose{width:34px;height:34px;border-radius:999px;border:0;background:var(--fill);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+#drawer .dsec{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:18px 6px 8px}
+#drawer .tabs{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;padding:6px;border-radius:16px;background:var(--fill2);margin:0;max-width:none}
+#drawer .tab{text-align:start;width:100%;padding:11px 14px;min-height:44px;font-size:16px;color:var(--ink);font-weight:500}
+#drawer .tab[aria-selected=true]{font-weight:600}
+#drawer .tab[data-count]:not([data-count=""])::after{float:inline-end}
+#drawer #tmore{display:none!important}
+#drawer .hr{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+#drawer .hr .seg{display:flex}#drawer .hr .seg button{flex:1}
+#drawer .hr .btn{width:100%;justify-content:flex-start;text-align:start}
+#drawer #who{font-weight:600;padding:4px 6px 2px}
+#drawer #rf{flex-direction:column}
+@media(prefers-reduced-motion:reduce){#drawer,#scrim{transition:none}}
 /* ---------- polish: minimal iOS look in the logo's sand ---------- */
 :root{--sh:0 1px 2px light-dark(rgba(60,48,28,.05),rgba(0,0,0,.3)),0 12px 32px light-dark(rgba(60,48,28,.08),rgba(0,0,0,.35));--hi:inset 0 1px 0 light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.08),rgba(118,118,128,.18))}
 body{background-image:radial-gradient(70vw 60vh at 0% 0%,light-dark(rgba(217,208,193,.55),rgba(217,208,193,.10)),transparent 70%),radial-gradient(55vw 55vh at 100% 15%,light-dark(rgba(196,178,146,.22),rgba(160,140,105,.10)),transparent 70%),radial-gradient(60vw 50vh at 40% 60%,light-dark(rgba(255,255,255,.55),rgba(217,208,193,.04)),transparent 70%),radial-gradient(70vw 55vh at 60% 100%,light-dark(rgba(217,208,193,.38),rgba(217,208,193,.07)),transparent 70%)}
@@ -286,8 +312,11 @@ return G;})();
 <body>
 <header><div class="w">
   <div class="logo" aria-label="Ground Up Contracting"><span class="brand"><img src="logo.png" alt="Ground Up Contracting"></span></div>
+  <button type="button" id="menubtn" aria-label="Menu" aria-controls="drawer" aria-expanded="false"><span id="menulbl"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="dot" id="menudot" hidden></span></button>
   <div class="hr"><div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar" lang="ar">عربي</button></div><div class="seg" id="theme" role="group" aria-label="Appearance"><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button></div><button class="btn s" id="dapp" hidden>Install desktop app</button><button class="btn g s" id="dnotif" hidden>Turn on desktop notifications</button><span id="who">Connecting…</span><button class="btn g s" id="ren" hidden>Edit my name</button><form id="rf" hidden style="display:none;gap:6px"><input id="rn" maxlength="40" aria-label="Your display name" placeholder="Your name"><button class="btn s">Save</button></form><button class="btn g s" id="bell" aria-label="Reminders">Reminders <span id="badge" hidden></span></button></div>
 </div></header>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu"><div class="dtop"><b>Menu</b><button type="button" id="dclose" aria-label="Close menu">×</button></div><p class="dsec">Pages</p><div id="dpages"></div><p class="dsec">Account &amp; settings</p><div id="dset"></div></aside>
 
 <main class="w">
   <h1 id="portalh">Staff portal</h1><p id="portalsub" class="sub" style="margin:2px 0 14px" hidden><span class="portal" id="portal" hidden></span><span id="portaltxt"></span></p>
@@ -1925,7 +1954,7 @@ function count(){const n=W?W.querySelectorAll('[data-ap],[data-qa],[data-ra],[da
   if(t)t.dataset.count=n?String(n):'';
   const s=$('apprsum');if(s)s.innerHTML=n?`<b>${n}</b> <span>waiting for your decision</span>`:'<span>You are all caught up. Nothing is waiting for your decision.</span>';}
 if(W)new MutationObserver(count).observe(W,{childList:true,subtree:true});
-let last='',landed=false,open=false;try{open=localStorage.getItem('gu-more')==='1'}catch{}
+let last='',landed=false,open=true;
 function apply(){
   if(!GU.me)return;const k=GU.admin?GU.role():'emp',c=CFG[k]||CFG.none,html=document.documentElement;
   html.dataset.role=k;const tabs=$('tabs');if(!tabs)return;
@@ -2152,5 +2181,19 @@ setInterval(()=>{rHome();},60000);
 </script>
 
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ti,#ca,#bo,#du,#ur,#ack,#lt,#lfr,#lto,#lr,#asite,#qt,#qa,#qd').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* side menu: page tabs and account controls live in a drawer opened by ☰ */
+{const $=i=>document.getElementById(i),H=document.documentElement;
+ const tabs=$('tabs'),more=$('tmore'),hr=document.querySelector('header .hr');
+ if(tabs)$('dpages').append(tabs);if(more)$('dpages').append(more);if(hr)$('dset').append(hr);
+ const btn=$('menubtn'),set=o=>{H.classList.toggle('menuopen',o);btn.setAttribute('aria-expanded',o);if(o)setTimeout(()=>$('dclose').focus(),50);};
+ btn.addEventListener('click',()=>set(!H.classList.contains('menuopen')));
+ $('dclose').addEventListener('click',()=>{set(false);btn.focus();});$('scrim').addEventListener('click',()=>set(false));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&H.classList.contains('menuopen')){set(false);btn.focus();}});
+ document.addEventListener('click',e=>{if(e.target.closest('#drawer .tab')){set(false);scrollTo({top:0,behavior:'smooth'});}});
+ const sync=()=>{const s=tabs?.querySelector('[aria-selected="true"]');const t=s&&!tabs.hidden?s.textContent.replace(/\d+$/,'').trim():'';$('menulbl').textContent=t||'Menu';
+   const b=$('badge'),n=[...(tabs?.querySelectorAll('.tab[data-count]')||[])].some(x=>x.dataset.count&&!x.hidden);$('menudot').hidden=!((b&&!b.hidden)||n);};
+ new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','data-count']});sync();}
+</script>
 </body>
 </html>
