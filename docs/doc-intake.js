@@ -191,7 +191,7 @@ ${match ? `<p class="rem" style="padding:10px 14px;border-radius:12px">These doc
         await db.doc('workers/' + match.id).update({ ...keep, photos: { ...(match.photos || {}), ...photos }, updated: Date.now() });
         id = match.id;
       } else {
-        const r = await db.collection('workers').add({ ...o, status: 'Active', photos, certs: [], updated: Date.now() });
+        const r = await db.collection('workers').add(GU.stamp({ ...o, status: 'Active', photos, certs: [], updated: Date.now() }));
         id = r?.id;
       }
       $('dicard').hidden = true; $('dicard').innerHTML = '';

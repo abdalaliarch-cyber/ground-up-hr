@@ -29,7 +29,7 @@
       }
       const c = day(w.contractEnd);
       if (c != null && c <= SOON) contracts.push({ id: w.id, name, n: c, text: `${esc(w.contract || 'Contract')} ends ${fmt(w.contractEnd)} (${when(c)})`, pill: c < 0 ? 'Ended' : 'Ending', cls: c < 0 ? 'od' : 'soon' });
-      const miss = [!w.dept && 'department', !w.passNo && 'passport number', !w.idNo && 'Emirates ID number', !w.phone && 'mobile phone', !(w.emName && w.emPhone) && 'emergency contact', !w.photos?.passport && 'passport copy', !w.account && 'login link'].filter(Boolean);
+      const miss = [!w.passNo && 'passport number', !w.idNo && 'Emirates ID number', !w.phone && 'mobile phone', !(w.emName && w.emPhone) && 'emergency contact', !w.photos?.passport && 'passport copy', !w.account && 'login link'].filter(Boolean);
       if (miss.length) missing.push({ id: w.id, name, n: -miss.length, text: 'Missing: ' + esc(miss.join(', ')) });
       if (w.dob && +w.dob.slice(5, 7) === mo) bdays.push({ id: w.id, name, n: +w.dob.slice(8, 10), text: `Birthday ${new Date(2000, mo - 1, +w.dob.slice(8, 10)).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}` });
       if (w.start) {
