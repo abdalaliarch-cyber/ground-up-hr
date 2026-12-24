@@ -4,7 +4,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const LV = [['', 'Employee (no manager access)'], ['line', 'Line manager'], ['hod', 'Head of Department'], ['mgr', 'Manager (all employees)'], ['hr', 'HR'], ['top', 'Top Management']];
+  const LV = [['', 'Employee (no manager access)'], ['line', 'Line manager'], ['hod', 'Head of Department'], ['mgr', 'Department manager'], ['hr', 'HR'], ['top', 'Top Management']];
   let users = [], requests = [], defPw = '', busy = false;
 
   const call = async body => {
@@ -66,7 +66,7 @@
 <td>${esc(u.name)}</td><td translate="no">${esc(u.username)}</td><td>${esc(lvl(u))}</td><td>${fmt(u.last_sign_in_at)}</td>
 <td><span class="pill ${u.active ? 'gr' : 'od'}">${u.active ? 'Active' : 'Switched off'}</span>${u.must_change && u.active ? ' <span class="pill soon">Password not set yet</span>' : ''}</td>
 <td><span class="act" style="flex-wrap:wrap"><button type="button" class="btn g s" data-slr="${u.id}">Reset password</button><button type="button" class="btn g s" data-sla="${u.id}" data-on="${u.active ? 0 : 1}">${u.active ? 'Switch off' : 'Switch on'}</button>${u.id === window.GU?.me ? '' : `<button type="button" class="btn g s" data-slx="${u.id}" style="color:var(--r)">Delete</button>`}</span></td></tr>`).join('')}</tbody></table>
-<p class="ok">Change a manager's level (Line manager, Head of Department, Manager (all employees), HR, Top Management) in Management levels below.</p>`;
+<p class="ok">Change a manager's level (Line manager, Head of Department, Department manager, HR, Top Management) in Management levels below.</p>`;
   }
   async function load() {
     try { const r = await call({ action: 'list' }); users = r.users || []; requests = r.requests || []; defPw = r.defaultPassword || ''; render(); }

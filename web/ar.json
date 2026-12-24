@@ -59,7 +59,6 @@
  "Employees today": "الموظفون اليوم",
  "No employees yet.": "لا يوجد موظفون بعد.",
  "Delete": "حذف",
- "Change a manager's level (Line manager, Head of Department, Manager (all employees), HR, Top Management) in Management levels below.": "غيّر مستوى المدير (المدير المباشر، رئيس القسم، مدير لجميع الموظفين، الموارد البشرية، الإدارة العليا) من المستويات الإدارية أدناه.",
  "HR": "الموارد البشرية",
  "HR portal": "بوابة الموارد البشرية",
  "HR desk": "مكتب الموارد البشرية",
@@ -89,5 +88,14 @@
  "Ended": "انتهى",
  "Ending": "ينتهي",
  "After the reset, the person signs in with their username and the company starting password.": "بعد إعادة التعيين، يسجّل الشخص الدخول باسم المستخدم وكلمة المرور الافتراضية للشركة.",
- "Every new login, and every password reset, uses this password unless you type a different one. People can change their own password or username later with My login.": "كل حساب جديد وكل إعادة تعيين لكلمة المرور يستخدم كلمة المرور هذه ما لم تكتب غيرها. يمكن لكل شخص تغيير كلمة المرور أو اسم المستخدم لاحقاً من «حسابي»."
+ "Every new login, and every password reset, uses this password unless you type a different one. People can change their own password or username later with My login.": "كل حساب جديد وكل إعادة تعيين لكلمة المرور يستخدم كلمة المرور هذه ما لم تكتب غيرها. يمكن لكل شخص تغيير كلمة المرور أو اسم المستخدم لاحقاً من «حسابي».",
+ "Department manager": "مدير قسم",
+ "All departments": "كل الأقسام",
+ "No department": "بدون قسم",
+ "Department": "القسم",
+ "Total days worked by this department in each of the last 12 months.": "إجمالي أيام العمل في هذا القسم خلال كل شهر من آخر 12 شهراً.",
+ "Approvals, employees and attendance for your department.": "الموافقات والموظفون والحضور لقسمك.",
+ "You see your department.": "ترى قسمك.",
+ "Department today": "القسم اليوم",
+ "Change a manager's level (Line manager, Head of Department, Department manager, HR, Top Management) in Management levels below.": "غيّر مستوى المدير (مدير مباشر، رئيس قسم، مدير قسم، الموارد البشرية، الإدارة العليا) من مستويات الإدارة أدناه."
 }
