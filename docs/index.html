@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="config.js?v=my1jrgeb"></script><script src="supabase.js?v=my1jrgeb"></script><script src="shim.js?v=my1jrgeb"></script>
+<meta charset="utf-8"><script src="config.js?v=my1jsq57"></script><script src="supabase.js?v=my1jsq57"></script><script src="shim.js?v=my1jsq57"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ground Up HR</title>
 <meta name="claude:search" content="A staff portal with notices, attendance sign-in, leave requests, personal records and private worker records. Managers post notices with deadlines, assign them to everyone or chosen workers, and send reminders. Workers see a reminder panel with days left or overdue and tap to acknowledge. A team tracker table shows who is pending or overdue. Minimal iOS-style frosted glass panels over a soft colour gradient, with yellow urgent and red overdue markers, like an intranet bulletin board or task reminder portal.">
@@ -108,7 +108,7 @@ footer{background:#111;color:#eee;padding:28px 0}
 .req{color:var(--r);font-weight:700}label.bad input[type=file]{outline:2px solid var(--r);outline-offset:2px;border-radius:8px}label.bad>span{color:var(--r)}.chkl{display:flex;gap:8px;align-items:center;margin:4px 0 14px;color:var(--ink)}.chkl input{width:18px;height:18px}.reql{margin:0;padding-inline-start:20px;line-height:1.7}
 html:not(.gutop) .toponly{display:none!important}#ovrole .card{margin-bottom:14px}
 #ovrole [data-team-dept]{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-#teamToday{scroll-margin-top:90px}#adeptc tr.sel td{background:var(--fill2)}#adeptc [aria-pressed=true]{background:var(--acc);color:var(--on)}#atab{scroll-margin-top:90px}
+#teamToday{scroll-margin-top:90px}#adeptc tr.sel td{background:var(--fill2)}#adeptc [aria-pressed=true]{background:var(--acc);color:var(--on)}#atab{scroll-margin-top:90px}#adeptc [data-adp]{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:start}
 .portal{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:600;font-size:13px;color:#fff;background:var(--rc,#3d3d3a);margin-inline-end:6px}
 html[data-role="emp"]{--rc:light-dark(#5d5850,#c9c1b3)}html[data-role="line"]{--rc:light-dark(#6b7a4e,#a9b88a)}html[data-role="hod"]{--rc:light-dark(#5b6b78,#9fb1bf)}html[data-role="mgr"]{--rc:light-dark(#5b6b78,#9fb1bf)}html[data-role="hr"]{--rc:light-dark(#4f7a72,#8fc1b7)}html[data-role="top"]{--rc:light-dark(#8a6d3b,#d9c39a)}html[data-role="none"]{--rc:light-dark(#8a8378,#a8a092)}
 html[data-role] .tab[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--rc),0 1px 4px rgba(0,0,0,.12)}
@@ -2268,5 +2268,5 @@ setInterval(()=>{rHome();},60000);
    const b=$('badge'),n=[...(tabs?.querySelectorAll('.tab[data-count]')||[])].some(x=>x.dataset.count&&!x.hidden);const hd=!((b&&!b.hidden)||n),D=$('menudot');if(D.hidden!==hd)D.hidden=hd;};
  let q=0;new MutationObserver(ms=>{if(q||ms.every(m=>m.target.id==='menudot'))return;q=requestAnimationFrame(()=>{q=0;sync();});}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','data-count']});sync();}
 </script>
-<script src="staff-logins.js?v=my1jrgeb"></script><script src="doc-intake.js?v=my1jrgeb"></script><script src="hr-desk.js?v=my1jrgeb"></script><script src="vacancies.js?v=my1jrgeb"></script></body>
+<script src="staff-logins.js?v=my1jsq57"></script><script src="doc-intake.js?v=my1jsq57"></script><script src="hr-desk.js?v=my1jsq57"></script><script src="vacancies.js?v=my1jsq57"></script></body>
 </html>
