@@ -16,7 +16,11 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return out({ error: "Use POST" }, 405);
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  let secret = "";
+  try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); secret = k.default || Object.values(k)[0] || ""; } catch { secret = ""; }
+  secret = secret || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  if (!secret) return out({ error: "Server key missing." }, 500);
+  const admin = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
 
   // Who is calling?
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");

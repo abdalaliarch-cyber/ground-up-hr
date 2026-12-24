@@ -97,6 +97,14 @@ language sql stable security definer set search_path = public as $$
   end
 $$;
 
+-- New Supabase projects may not expose new tables automatically: grant access explicitly.
+-- Row security below still decides which rows each person can see or change.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.docs to authenticated;
+grant select on public.profiles to authenticated;
+revoke all on public.docs, public.profiles, public.rules from anon;
+revoke all on public.rules from authenticated;
+
 -- ============ 3. Row security ============
 alter table public.docs     enable row level security;
 alter table public.profiles enable row level security;
@@ -139,7 +147,8 @@ language sql security definer set search_path = public as $$
   update profiles set must_change = false where id = auth.uid()
 $$;
 
-grant execute on function public.doc_update(text, jsonb), public.password_changed() to authenticated;
+grant execute on function public.doc_update(text, jsonb), public.password_changed(),
+  public.me_active(), public.me_admin(), public.me_top(), public.lvl(text), public.can(text, text, text) to authenticated;
 
 -- ============ 4. Live updates ============
 do $$ begin

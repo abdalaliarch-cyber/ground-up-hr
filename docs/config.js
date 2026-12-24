@@ -3,6 +3,6 @@
 // These two values are meant to be public; your data is protected by the database rules.
 // Never put the service_role / secret key here.
 window.GU_CONFIG = {
-  url: 'https://YOUR-PROJECT.supabase.co',
-  key: 'YOUR-ANON-KEY',
+  url: 'https://wodxsopdikubmcdeakjl.supabase.co',
+  key: 'sb_publishable_t8J_q0TTUglBfPRUDSl80w_NQHIxr35',
 };
