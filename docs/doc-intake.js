@@ -45,7 +45,7 @@
   };
   const docNo = s => { // passport numbers can hold letters: keep what passes the check digit
     const raw = s.slice(0, 9), c = toD(s[9] || '');
-    for (const v of [raw, raw[0] + toD(raw.slice(1)), toD(raw)]) if (chk(v) === c) return { v: v.replace(/</g, ''), ok: true };
+    for (const v of [raw, raw[0] + toD(raw.slice(1)), toL(raw[0]) + raw.slice(1), toL(raw[0]) + toD(raw.slice(1)), toD(raw)]) if (chk(v) === c) return { v: v.replace(/</g, ''), ok: true };
     return { v: raw.replace(/</g, ''), ok: false };
   };
   const title = s => s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
@@ -61,12 +61,21 @@
   function parse(text) {
     const L = text.split('\n').map(clean).filter(l => l.length >= 25);
     for (let i = 0; i < L.length - 1; i++) { // passport (2 lines of 44)
-      if (!/^P/.test(L[i]) || L[i].length < 38 || L[i + 1].length < 38) continue;
-      const a = fit(L[i], 44), b = fit(L[i + 1], 44), d = docNo(b), o = { kind: 'passport' };
-      o.name = names(a.slice(5));
-      o.passNo = d.v; o.nationality = nat(b.slice(10, 13));
+      if (!/^P/.test(L[i]) || L[i].length < 30 || L[i + 1].length < 38) continue;
+      // the reader sometimes adds or drops a character: line the second row up on its check digits
+      let b = '', best = -1;
+      for (let off = -2; off <= 3; off++) {
+        const s = fit(off >= 0 ? L[i + 1].slice(off) : '<'.repeat(-off) + L[i + 1], 44);
+        const sc = (chk(toD(s.slice(13, 19))) === toD(s[19])) * 2 + (chk(toD(s.slice(21, 27))) === toD(s[27])) * 2 + docNo(s).ok * 2 +
+          /^[A-Z<]{3}$/.test(toL(s.slice(10, 13))) + /[MFX<]/.test(s[20]);
+        if (sc > best) { best = sc; b = s; }
+      }
+      const d = docNo(b), code = toL(b.slice(10, 13)), a = L[i], o = { kind: 'passport' };
+      const at = a.slice(0, 9).indexOf(code); // names start after the issuing country code
+      o.name = names(a.slice(at > 0 ? at + 3 : 5));
+      o.passNo = d.v; o.nationality = nat(code);
       o.dob = date(toD(b.slice(13, 19)), true); o.passExp = date(toD(b.slice(21, 27)), false);
-      o.sure = d.ok && chk(toD(b.slice(13, 19))) === toD(b[19]) && chk(toD(b.slice(21, 27))) === toD(b[27]);
+      o.sure = best >= 8;
       return o;
     }
     for (let i = 0; i < L.length - 2; i++) { // ID card (3 lines of 30)
@@ -101,12 +110,15 @@
   async function read(file) {
     if (!/^image\//.test(file.type || '')) return null;
     const w = await engine();
-    for (const part of [0.4, 1]) {
+    let got = null;
+    for (const [part, psm] of [[0.4, '6'], [1, '6'], [0.4, '3'], [1, '3']]) { // keep trying until every check digit agrees
+      await w.setParameters({ tessedit_pageseg_mode: psm });
       const { data } = await w.recognize(await canvasOf(file, part));
       const o = parse(data.text || '');
-      if (o) return o;
+      if (o && (o.sure || !got)) got = o;
+      if (o?.sure) break;
     }
-    return null;
+    return got;
   }
 
   /* ---------- screen ---------- */
