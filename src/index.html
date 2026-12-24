@@ -107,6 +107,8 @@ footer{background:#111;color:#eee;padding:28px 0}
 #achart svg{width:100%;height:auto;display:block}#achart .bx{fill:var(--ink);opacity:.82}#achart .bx.cur{fill:var(--y);opacity:1;stroke:var(--line);stroke-width:1}#achart text{fill:var(--mut);font:12px system-ui,sans-serif}#achart .v{fill:var(--ink);font-weight:600}#achart line{stroke:var(--con);stroke-width:1.5}
 .req{color:var(--r);font-weight:700}label.bad input[type=file]{outline:2px solid var(--r);outline-offset:2px;border-radius:8px}label.bad>span{color:var(--r)}.chkl{display:flex;gap:8px;align-items:center;margin:4px 0 14px;color:var(--ink)}.chkl input{width:18px;height:18px}.reql{margin:0;padding-inline-start:20px;line-height:1.7}
 html:not(.gutop) .toponly{display:none!important}#ovrole .card{margin-bottom:14px}
+#ovrole [data-team-dept]{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#teamToday{scroll-margin-top:90px}#adeptc tr.sel td{background:var(--fill2)}#adeptc [aria-pressed=true]{background:var(--acc);color:var(--on)}#atab{scroll-margin-top:90px}
 .portal{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:600;font-size:13px;color:#fff;background:var(--rc,#3d3d3a);margin-inline-end:6px}
 html[data-role="emp"]{--rc:light-dark(#5d5850,#c9c1b3)}html[data-role="line"]{--rc:light-dark(#6b7a4e,#a9b88a)}html[data-role="hod"]{--rc:light-dark(#5b6b78,#9fb1bf)}html[data-role="mgr"]{--rc:light-dark(#5b6b78,#9fb1bf)}html[data-role="hr"]{--rc:light-dark(#4f7a72,#8fc1b7)}html[data-role="top"]{--rc:light-dark(#8a6d3b,#d9c39a)}html[data-role="none"]{--rc:light-dark(#8a8378,#a8a092)}
 html[data-role] .tab[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--rc),0 1px 4px rgba(0,0,0,.12)}
@@ -203,7 +205,7 @@ header .hr{display:none}
 header .w{flex-wrap:nowrap}header .logo{flex:none}@media(max-width:360px){#menulbl{display:none}#menubtn{padding:8px 12px}}@media(max-width:420px){header .brand{zoom:.8}}#menubtn{flex:0 0 auto}
 #scrim{position:fixed;inset:0;z-index:55;background:rgba(20,16,10,.28);opacity:0;pointer-events:none;transition:opacity .25s}
 #drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:56;width:min(340px,88vw);overflow-y:auto;padding:18px 16px 28px;background:light-dark(rgba(252,250,246,.82),rgba(30,28,24,.82));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border-inline-start:1px solid var(--gb);box-shadow:-20px 0 50px light-dark(rgba(60,48,28,.14),rgba(0,0,0,.5));transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
-:root[dir=rtl] #drawer{transform:translateX(-105%)}
+html[dir=rtl] #drawer{transform:translateX(-105%)}
 html.menuopen #drawer{transform:none;visibility:visible}html.menuopen #scrim{opacity:1;pointer-events:auto}
 #drawer .dtop{display:flex;align-items:center;justify-content:space-between;margin:0 2px 14px}#drawer .dtop b{font-size:20px;letter-spacing:-.02em}
 #dclose{width:34px;height:34px;border-radius:999px;border:0;background:var(--fill);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
@@ -452,6 +454,7 @@ return G;})();
       <h2>Team attendance</h2>
       <div class="bar"><label>Date<input type="date" id="ad"></label><label>Late after<input type="time" id="alate"></label><label id="adpw">Department<select id="adp"></select></label></div>
       <div class="stat3" id="asum"></div>
+      <div class="card" id="adeptc" hidden><h2 style="margin:0 0 8px">By department</h2><div id="adeptt"></div></div>
       <div id="atab"></div>
       <p class="ok">Absent lists active workers whose record is linked to a board account. Times come from each worker's own phone.</p>
       <div class="card" style="margin-top:18px"><div class="bar" style="justify-content:space-between;align-items:center;margin:0"><h2 style="margin:0">Monthly attendance report</h2><div class="act"><input type="month" id="repm" aria-label="Month"><button class="btn g s" id="repcsv" type="button">Download CSV</button></div></div><p class="ok" id="repmsg" role="status" style="margin:4px 0 8px">Days present, late arrivals, hours and approved leave for each employee.</p><div id="reptab"></div></div>
@@ -685,6 +688,16 @@ function close(){cur=null;$('wf').hidden=true;$('wf').innerHTML='';$('wlist').hi
 
 $('wq').addEventListener('input',list);$('wst').addEventListener('change',list);$('wdp').addEventListener('change',list);
 $('wadd').addEventListener('click',()=>edit(null));
+$('ovrole').addEventListener('click',e=>{
+  const button=e.target.closest('[data-team-worker]');
+  if(!button||!['mgr','line'].includes(GU.role()))return;
+  const worker=ws.find(w=>w.id===button.dataset.teamWorker);
+  if(!worker||!GU.seesW(worker)||worker.account===GU.me||worker.status==='Inactive')return;
+  document.querySelector('.tab[data-t="workers"]').click();
+  if(cur?.id!==worker.id)edit(worker);
+  $('wback').focus();
+  scrollTo({top:0,behavior:'smooth'});
+});
 $('workers').addEventListener('click',async e=>{
   const o=e.target.closest('[data-w]');if(o){edit(ws.find(w=>w.id==o.dataset.w));return;}
   if(e.target.id=='wback')close();
@@ -770,10 +783,14 @@ function rAttM(){
   rAttChart();
   if(!admin)return;
   const d=$('ad').value||tk(new Date()),late=$('alate').value||'07:30',lm=(+late.slice(0,2))*60+(+late.slice(3,5)),dp=attDept();
-  const rows=[];for(const u in att){if(!GU.sees(u)||GU.isTop(u)||!GU.inDept(ws.find(w=>w.account===u),dp))continue;const x=att[u].days?.[d];if(x)rows.push({u,n:nm(u),x,site:x.site});}
-  const seen=new Set(rows.map(r=>r.u));
-  if(d<=tk(new Date()))for(const w of ws)if(GU.seesW(w)&&GU.inDept(w,dp)&&!GU.isTop(w.account)&&w.account&&!seen.has(w.account)&&(w.status||'Active')=='Active')rows.push({u:w.account,n:w.name||'Unnamed',x:null,site:w.site});
+  const all=[];for(const u in att){if(!GU.sees(u)||GU.isTop(u))continue;const x=att[u].days?.[d];if(x)all.push({u,n:nm(u),x,site:x.site,w:ws.find(w=>w.account===u)});}
+  const seen=new Set(all.map(r=>r.u));
+  if(d<=tk(new Date()))for(const w of ws)if(GU.seesW(w)&&!GU.isTop(w.account)&&w.account&&!seen.has(w.account)&&(w.status||'Active')=='Active')all.push({u:w.account,n:w.name||'Unnamed',x:null,site:w.site,w});
+  const rows=all.filter(r=>GU.inDept(r.w,dp));
   const isLate=x=>{const t=new Date(+x.in);return t.getHours()*60+t.getMinutes()>lm};
+  {const D=GU.deptsSeen(),T=D.map(k=>{const R=all.filter(r=>GU.inDept(r.w,k)),P=R.filter(r=>r.x);return{k,n:R.length,p:P.length,on:P.filter(r=>!r.x.out).length,l:P.filter(r=>isLate(r.x)).length,a:R.length-P.length};}).filter(x=>x.n||D.length<3);
+   $('adeptc').hidden=!T.length;
+   $('adeptt').innerHTML=T.length?`${dp!=='*'&&D.length>1?`<div class="bar" style="margin:0 0 8px"><span class="ok">Showing <b>${esc(dp||'Management')}</b></span><button type="button" class="btn g s" data-adp="*">All departments</button></div>`:''}<table class="stack"><thead><tr><th>Department</th><th>Employees</th><th>Present</th><th>On site now</th><th>Late</th><th>Absent</th></tr></thead><tbody>${T.map(x=>`<tr${x.k===dp?' class="sel"':''}><td>${x.n&&D.length>1?`<button type="button" class="btn g s" data-adp="${esc(x.k)}" aria-pressed="${x.k===dp}">${esc(x.k||'Management')}</button>`:esc(x.k||'Management')}</td><td>${x.n}</td><td>${x.p}</td><td>${x.on}</td><td>${x.l?`<span class="pill soon">${x.l}</span>`:0}</td><td>${x.a?`<span class="pill od">${x.a}</span>`:0}</td></tr>`).join('')}</tbody></table>`:'';}
   const pres=rows.filter(r=>r.x),lt=pres.filter(r=>isLate(r.x)),ab=rows.filter(r=>!r.x),on=pres.filter(r=>!r.x.out);
   $('asum').innerHTML=[['Present',pres.length,''],['On site now',on.length,''],['Late',lt.length,'soon'],['Absent',ab.length,'od']].map(c=>`<div class="card sm"><div class="big ${c[2]}">${c[1]}</div><div class="ok">${c[0]}</div></div>`).join('');
   rows.sort((a,b)=>(!!b.x-!!a.x)*-1||((a.x?.in||0)-(b.x?.in||0)));
@@ -782,6 +799,7 @@ function rAttM(){
 $('ad').addEventListener('change',rAttM);
 function attDept(){const s=$('adp');if(!s)return'*';const v=s.value||'*',o=GU.deptOpts(v,true);if(s.dataset.o!==o){s.innerHTML=o;s.dataset.o=o;s.value=[...s.options].some(x=>x.value===v)?v:s.options[0]?.value||'*';}$('adpw').hidden=s.options.length<2;return s.value||'*';}
 $('adp').addEventListener('change',()=>{rAttM();rRep();});
+$('adeptc').addEventListener('click',e=>{const b=e.target.closest('[data-adp]');if(!b)return;const s=$('adp'),v=b.dataset.adp;if(![...s.options].some(o=>o.value===v))return;s.value=v;rAttM();rRep();$('atab').scrollIntoView({behavior:'smooth',block:'start'});});
 $('alate').addEventListener('change',()=>{try{localStorage.setItem('gu-late',$('alate').value)}catch{}rAttM();});
 
 /* leave */
@@ -1826,21 +1844,75 @@ function rOv(){
    +(!GU.top()?'':`<li><span><b>Payroll ${esc(mName(t.slice(0,7)))}</b>: ${pm?pm.status=='Final'?'finalised':'draft saved':'not started'}</span><button class="btn g s" data-go="pay">Open</button></li>`);
   rRole();
 }
+let teamDepartment=null;
+$('ovrole').addEventListener('click',e=>{
+  const button=e.target.closest('[data-team-dept],[data-team-all]');
+  if(!button||!['mgr','line'].includes(GU.role()))return;
+  teamDepartment=button.dataset.teamDept??null;
+  rRole();
+  const roster=$('teamToday');
+  roster.focus({preventScroll:true});
+  roster.scrollIntoView({block:'start'});
+});
 function rRole(){
   const box=$('ovrole');if(!box||!admin)return;const r=GU.role(),t=tk(new Date()),A=active().filter(w=>GU.seesW(w));
   const onLv=u=>{const L=lvAll[u]?.reqs||{},D=lvDec[u]||{};return Object.entries(L).some(([id,x])=>D[id]?.s=='Approved'&&x.from<=t&&x.to>=t);};
   const stt=w=>{const a=w.account&&att[w.account]?.days?.[t];return a?(a.out?'Signed out':'On site'):w.account&&onLv(w.account)?'On leave':'Not signed in';};
   const cnt=(W,s)=>W.filter(w=>stt(w)==s||(s=='On site'&&stt(w)=='Signed out')).length;
-  const waitN=W=>{let n=0;for(const w of W){if(!w.account)continue;for(const id of Object.keys(lvAll[w.account]?.reqs||{}))if(!lvDec[w.account]?.[id])n++;}return n;};
+  const scoped=r==='mgr'||r==='line';
+  const team=A.filter(w=>w.account!==me);
+  function waitN(workers){
+    let waiting=0;
+    for(const {account} of workers){
+      if(!account)continue;
+      for(const id of Object.keys(lvAll[account]?.reqs||{})){
+        if(lvDec[account]?.[id])continue;
+        if(!scoped||GU.state('lv',account,id).mine)waiting++;
+      }
+    }
+    return waiting;
+  }
   const U=GU.roles.users,nameOf=u=>U[u]?.name||'';
   let h=`<div class="card sm"><b>${esc(GU.L[r]||'Manager')}</b>${GU.dept()&&!GU.top()?' · '+esc(GU.dept()):''} · <span class="ok">${GU.top()?'You see the whole company.':r=='hod'||r=='mgr'?(GU.dept()?'You see your department.':'Top Management has not set your department yet.'):r=='line'?'You see your team.':'Top Management has not set your management level yet.'}</span></div>`;
-  if(GU.top()){const D=GU.roles.depts,key=w=>D.includes(w.dept)?w.dept:'';const keys=[...D];if(A.some(w=>!key(w)))keys.push('');
-    if(keys.length)h+=`<div class="card"><h2>By department</h2><table class="stack"><thead><tr><th>Department</th><th>Head of Department</th><th>Employees</th><th>On site today</th><th>On leave</th><th>Leave waiting</th><th>Monthly salaries (AED)</th></tr></thead><tbody>${keys.map(d=>{const W=A.filter(w=>key(w)===d),hod=Object.keys(U).filter(u=>U[u].role=='hod'&&U[u].dept===d).map(nameOf).join(', ');const sal=W.reduce((s,w)=>{const b=base(w);return s+b.basic+b.housing+b.transport+b.other;},0);
-      return`<tr><td>${d?esc(d):'Management'}</td><td>${esc(hod)||'–'}</td><td>${W.length}</td><td>${cnt(W,'On site')}</td><td>${cnt(W,'On leave')}</td><td>${waitN(W)}</td><td>${sal.toLocaleString(undefined,{maximumFractionDigits:0})}</td></tr>`}).join('')}</tbody></table></div>`;}
+  const groups=new Map();
+  if(GU.top()||scoped){
+    if(GU.top())for(const d of GU.roles.depts)groups.set(d,[]);
+    if(r==='mgr'&&GU.dept())groups.set(GU.dept(),[]);
+    for(const w of scoped?team:A){
+      const d=scoped?(w.dept||''):(GU.roles.depts.includes(w.dept)?w.dept:'');
+      if(!groups.has(d))groups.set(d,[]);
+      groups.get(d).push(w);
+    }
+    if(!groups.has(teamDepartment)||groups.size<2)teamDepartment=null;
+    const rows=Array.from(groups,([d,W])=>{
+      const label=d?esc(d):'Management';
+      const dept=scoped&&W.length?`<button class="btn g s" data-team-dept="${esc(d)}" aria-controls="teamToday">${label}</button>`:label;
+      let head='',salary='';
+      if(GU.top()){
+        const hod=Object.keys(U).filter(u=>U[u].role==='hod'&&U[u].dept===d).map(nameOf).join(', ');
+        const sal=W.reduce((s,w)=>{const b=base(w);return s+b.basic+b.housing+b.transport+b.other;},0);
+        head=`<td>${esc(hod)||'–'}</td>`;
+        salary=`<td>${sal.toLocaleString(undefined,{maximumFractionDigits:0})}</td>`;
+      }
+      return `<tr><td>${dept}</td>${head}<td>${W.length}</td><td>${cnt(W,'On site')}</td><td>${cnt(W,'On leave')}</td><td>${waitN(W)}</td>${salary}</tr>`;
+    }).join('');
+    if(rows||scoped)h+=`<div class="card"><h2>By department</h2>${rows?
+      `<table class="stack"><thead><tr><th>Department</th>${scoped?'':'<th>Head of Department</th>'}<th>Employees</th><th>On site today</th><th>On leave</th><th>Leave waiting</th>${scoped?'':'<th>Monthly salaries (AED)</th>'}</tr></thead><tbody>${rows}</tbody></table>`:
+      `<p class="ok">${r==='line'?'No employees assigned to you yet. Top Management sets this in Employees.':'No employees in your department yet.'}</p>`}</div>`;
+  }
   else if(r=='hod'&&GU.dept()){const L=[...new Set(A.map(w=>U[w.lineMgr]?.role=='line'?w.lineMgr:''))];
     h+=`<div class="card"><h2>By line manager</h2><table class="stack"><thead><tr><th>Line manager</th><th>Team</th><th>On site today</th><th>On leave</th><th>Not signed in</th></tr></thead><tbody>${L.map(m=>{const W=A.filter(w=>(U[w.lineMgr]?.role=='line'?w.lineMgr:'')===m);return`<tr><td>${m?esc(nameOf(m)):'<span class="ok">No line manager</span>'}</td><td>${W.length}</td><td>${cnt(W,'On site')}</td><td>${cnt(W,'On leave')}</td><td>${cnt(W,'Not signed in')}</td></tr>`}).join('')||'<tr><td colspan="5" class="ok">No employees in your department yet.</td></tr>'}</tbody></table></div>`;}
-  if(r=='line'||r=='hod'||r=='mgr'){const W=A.filter(w=>w.account!==me).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
-    h+=`<div class="card"><h2>${r=='line'?'My team today':'Department today'}</h2><ul class="lst">${W.length?W.map(w=>{const s=stt(w);return`<li><span><b>${esc(w.name||'Unnamed')}</b> <span class="ok">${esc(w.title||w.trade||'')}</span></span><span class="pill ${s=='On site'||s=='Signed out'?'gr':s=='On leave'?'':'soon'}">${s}</span></li>`}).join(''):`<li><span class="ok">${r=='line'?'No employees assigned to you yet. Top Management sets this in Employees.':r=='mgr'?'No employees yet.':'No employees in your department yet.'}</span></li>`}</ul></div>`;}
+  if(r==='hod'||(scoped&&groups.size)){
+    const filtered=scoped&&teamDepartment!==null;
+    const W=filtered?groups.get(teamDepartment):team;
+    const filter=filtered?`<div class="bar"><b>${esc(teamDepartment)||'Management'}</b><button class="btn g s" data-team-all>All departments</button></div>`:'';
+    const people=W.map(w=>{
+      const s=stt(w);
+      const open=scoped?`<button class="btn g s" data-team-worker="${esc(w.id)}">Open</button>`:'';
+      return `<li><span><b>${esc(w.name||'Unnamed')}</b> <span class="ok">${esc(w.title||w.trade||'')}</span></span><span class="act"><span class="pill ${s=='On site'||s=='Signed out'?'gr':s=='On leave'?'':'soon'}">${s}</span>${open}</span></li>`;
+    }).join('');
+    h+=`<div class="card" id="teamToday" tabindex="-1"><h2>${r==='line'?'My team today':'Department today'}</h2>${filter}<ul class="lst">${people||'<li><span class="ok">No employees in your department yet.</span></li>'}</ul></div>`;
+  }
   box.innerHTML=h;
 }
 addEventListener('gu-scope',()=>{try{rOv();}catch{}});
