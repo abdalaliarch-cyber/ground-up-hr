@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="config.js?v=my1in4tl"></script><script src="supabase.js?v=my1in4tl"></script><script src="shim.js?v=my1in4tl"></script>
+<meta charset="utf-8"><script src="config.js?v=my1iox3u"></script><script src="supabase.js?v=my1iox3u"></script><script src="shim.js?v=my1iox3u"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ground Up HR</title>
 <meta name="claude:search" content="A staff portal with notices, attendance sign-in, leave requests, personal records and private worker records. Managers post notices with deadlines, assign them to everyone or chosen workers, and send reminders. Workers see a reminder panel with days left or overdue and tap to acknowledge. A team tracker table shows who is pending or overdue. Minimal iOS-style frosted glass panels over a soft colour gradient, with yellow urgent and red overdue markers, like an intranet bulletin board or task reminder portal.">
@@ -200,6 +200,7 @@ html.wkr #bell,html.wkr #rem,html.wkr #drem,html.wkr #remhow{display:none!import
 #menubtn .dot{position:absolute;top:4px;inset-inline-end:4px;min-width:9px;height:9px;border-radius:999px;background:var(--r);box-shadow:0 0 0 2px var(--bg)}
 #menulbl{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header .hr{display:none}
+header .w{flex-wrap:nowrap}header .logo{min-width:0;flex:0 1 auto}header .brand img{max-width:min(200px,46vw);height:auto}#menubtn{flex:0 0 auto}
 #scrim{position:fixed;inset:0;z-index:55;background:rgba(20,16,10,.28);opacity:0;pointer-events:none;transition:opacity .25s}
 #drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:56;width:min(340px,88vw);overflow-y:auto;padding:18px 16px 28px;background:light-dark(rgba(252,250,246,.82),rgba(30,28,24,.82));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border-inline-start:1px solid var(--gb);box-shadow:-20px 0 50px light-dark(rgba(60,48,28,.14),rgba(0,0,0,.5));transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 :root[dir=rtl] #drawer{transform:translateX(-105%)}
@@ -2195,5 +2196,5 @@ setInterval(()=>{rHome();},60000);
    const b=$('badge'),n=[...(tabs?.querySelectorAll('.tab[data-count]')||[])].some(x=>x.dataset.count&&!x.hidden);const hd=!((b&&!b.hidden)||n),D=$('menudot');if(D.hidden!==hd)D.hidden=hd;};
  let q=0;new MutationObserver(ms=>{if(q||ms.every(m=>m.target.id==='menudot'))return;q=requestAnimationFrame(()=>{q=0;sync();});}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','data-count']});sync();}
 </script>
-<script src="staff-logins.js?v=my1in4tl"></script><script src="doc-intake.js?v=my1in4tl"></script><script src="hr-desk.js?v=my1in4tl"></script></body>
+<script src="staff-logins.js?v=my1iox3u"></script><script src="doc-intake.js?v=my1iox3u"></script><script src="hr-desk.js?v=my1iox3u"></script></body>
 </html>
