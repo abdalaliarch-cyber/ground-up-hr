@@ -59,5 +59,7 @@
  "Approvals, employees and attendance for the whole company.": "الموافقات والموظفون والحضور للشركة بأكملها.",
  "You see all employees.": "ترى جميع الموظفين.",
  "Employees today": "الموظفون اليوم",
- "No employees yet.": "لا يوجد موظفون بعد."
+ "No employees yet.": "لا يوجد موظفون بعد.",
+ "Delete": "حذف",
+ "Change a manager's level (Line manager, Head of Department, Manager (all employees), Top Management) in Management levels below.": "غيّر مستوى المدير (المدير المباشر، رئيس القسم، مدير لجميع الموظفين، الإدارة العليا) من المستويات الإدارية أدناه."
 }

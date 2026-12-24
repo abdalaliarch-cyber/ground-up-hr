@@ -4,7 +4,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const LV = [['', 'Employee (no manager access)'], ['line', 'Line manager'], ['hod', 'Head of Department'], ['top', 'Top Management']];
+  const LV = [['', 'Employee (no manager access)'], ['line', 'Line manager'], ['hod', 'Head of Department'], ['mgr', 'Manager (all employees)'], ['top', 'Top Management']];
   let users = [], requests = [], defPw = '', busy = false;
 
   const call = async body => {
@@ -65,8 +65,8 @@
     l.innerHTML = `<table class="stack"><thead><tr><th>Name</th><th>Username</th><th>Access</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead><tbody>${users.map(u => `<tr>
 <td>${esc(u.name)}</td><td translate="no">${esc(u.username)}</td><td>${esc(lvl(u))}</td><td>${fmt(u.last_sign_in_at)}</td>
 <td><span class="pill ${u.active ? 'gr' : 'od'}">${u.active ? 'Active' : 'Switched off'}</span>${u.must_change && u.active ? ' <span class="pill soon">Password not set yet</span>' : ''}</td>
-<td><span class="act" style="flex-wrap:wrap"><button type="button" class="btn g s" data-slr="${u.id}">Reset password</button><button type="button" class="btn g s" data-sla="${u.id}" data-on="${u.active ? 0 : 1}">${u.active ? 'Switch off' : 'Switch on'}</button></span></td></tr>`).join('')}</tbody></table>
-<p class="ok">Change a manager's level (Line manager, Head of Department, Top Management) in Management levels below.</p>`;
+<td><span class="act" style="flex-wrap:wrap"><button type="button" class="btn g s" data-slr="${u.id}">Reset password</button><button type="button" class="btn g s" data-sla="${u.id}" data-on="${u.active ? 0 : 1}">${u.active ? 'Switch off' : 'Switch on'}</button>${u.id === window.GU?.me ? '' : `<button type="button" class="btn g s" data-slx="${u.id}" style="color:var(--r)">Delete</button>`}</span></td></tr>`).join('')}</tbody></table>
+<p class="ok">Change a manager's level (Line manager, Head of Department, Manager (all employees), Top Management) in Management levels below.</p>`;
   }
   async function load() {
     try { const r = await call({ action: 'list' }); users = r.users || []; requests = r.requests || []; defPw = r.defaultPassword || ''; render(); }
@@ -82,13 +82,14 @@
   document.addEventListener('change', e => { if (e.target.closest('#slf') && e.target.name === 'role') $('sldw').hidden = !e.target.value || e.target.value === 'top'; });
   document.addEventListener('click', async e => {
     if (e.target.id === 'slgo') { document.querySelector('#tabs [data-t="mgmt"]')?.click();setTimeout(() => $('slcard')?.scrollIntoView({ behavior: 'smooth' }), 200); return; }
-    const r = e.target.closest('[data-slr]'), a = e.target.closest('[data-sla]'), q = e.target.closest('[data-slq]'), dz = e.target.closest('[data-sld]');
-    if (!(r || a || q || dz) || busy) return;
-    const id = (r || a || q || dz).dataset[r ? 'slr' : a ? 'sla' : q ? 'slq' : 'sld'];
+    const r = e.target.closest('[data-slr]'), a = e.target.closest('[data-sla]'), q = e.target.closest('[data-slq]'), dz = e.target.closest('[data-sld]'), x = e.target.closest('[data-slx]');
+    if (!(r || a || q || dz || x) || busy) return;
+    const id = (r || a || q || dz || x).dataset[r ? 'slr' : a ? 'sla' : q ? 'slq' : dz ? 'sld' : 'slx'];
     const u = users.find(x => x.id === id) || requests.find(x => x.id === id); if (!u) return;
     busy = true;
     try {
-      if (q) { if (confirm(`Reset ${u.name}'s password to the company starting password?`)) await resetTo(u); }
+      if (x) { if (confirm(`Delete the login "${u.username}" (${u.name})?\n\nThis cannot be undone. Nobody can sign in with it again. Employee records and past requests stay.`)) { await call({ action: 'delete', id: u.id }); msg(`Login ${u.username} deleted.`); } }
+      else if (q) { if (confirm(`Reset ${u.name}'s password to the company starting password?`)) await resetTo(u); }
       else if (dz) { await call({ action: 'dismiss', id: u.id }); msg(`Request from ${u.name} dismissed.`); }
       else if (r) {
         const pw = prompt(`Reset ${u.name}'s password.\nLeave empty to use the company starting password, or type a different one (at least 6 characters).`, '');

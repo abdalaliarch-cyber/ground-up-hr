@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
       await admin.from("docs").upsert({ path: `acks/${id}`, data: { ids: {}, display: name } });
       if (manager) {
         roles.users = roles.users || {};
-        roles.users[id] = { name, role: ["top", "hod", "line"].includes(b.role) ? b.role : "", dept: String(b.dept ?? "") };
+        roles.users[id] = { name, role: ["top", "hod", "line", "mgr"].includes(b.role) ? b.role : "", dept: String(b.dept ?? "") };
         await saveRoles(roles);
       }
       return out({ ok: true, id });
@@ -138,7 +138,7 @@ Deno.serve(async (req) => {
       return out({ ok: true });
     }
 
-    if (b.action === "active") {
+    if (b.action === "delete") { if (id === caller.id) return out({ error: "You cannot delete your own login." }, 400); const { error } = await admin.auth.admin.deleteUser(id); if (error) return out({ error: error.message }, 400); await admin.from("profiles").delete().eq("id", id); await admin.from("docs").delete().in("path", [`acks/${id}`, `pwreq/${id}`]); if (roles.users?.[id]) { delete roles.users[id]; await saveRoles(roles); } const { data: lw } = await admin.from("docs").select("path,data").like("path", "workers/%").eq("data->>account", id); for (const w of lw || []) { const d = { ...((w.data as any) || {}) }; delete d.account; await admin.from("docs").update({ data: d }).eq("path", w.path); } return out({ ok: true }); } if (b.action === "active") {
       if (id === caller.id && !b.active) return out({ error: "You cannot switch off your own login." }, 400);
       await admin.auth.admin.updateUserById(id, { ban_duration: b.active ? "none" : "876000h" });
       await admin.from("profiles").update({ active: !!b.active }).eq("id", id);
