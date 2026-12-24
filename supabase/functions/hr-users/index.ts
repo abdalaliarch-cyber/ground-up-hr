@@ -70,8 +70,8 @@ Deno.serve(async (req) => {
 
   const { data: rolesDoc } = await admin.from("docs").select("data").eq("path", "cfg/roles").maybeSingle();
   const roles = (rolesDoc?.data as any) || { users: {}, depts: [] };
-  const isTop = !!prof.is_admin && roles.users?.[caller.id]?.role === "top";
-  if (!isTop) return out({ error: "Only Top Management can manage staff logins." }, 403);
+  const isTop = !!prof.is_admin && ["top", "hr"].includes(roles.users?.[caller.id]?.role);
+  if (!isTop) return out({ error: "Only Top Management and HR can manage staff logins." }, 403);
 
   const name = String(b.name ?? "").trim().slice(0, 80);
   const saveRoles = async (r: any) => { await admin.from("docs").upsert({ path: "cfg/roles", data: r }); };
@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
       await admin.from("docs").upsert({ path: `acks/${id}`, data: { ids: {}, display: name } });
       if (manager) {
         roles.users = roles.users || {};
-        roles.users[id] = { name, role: ["top", "hod", "line", "mgr"].includes(b.role) ? b.role : "", dept: String(b.dept ?? "") };
+        roles.users[id] = { name, role: ["top", "hod", "line", "mgr", "hr"].includes(b.role) ? b.role : "", dept: String(b.dept ?? "") };
         await saveRoles(roles);
       }
       return out({ ok: true, id });

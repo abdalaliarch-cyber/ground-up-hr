@@ -67,11 +67,11 @@ language sql stable security definer set search_path = public as $$
   select coalesce((select is_admin and active from profiles where id = auth.uid()), false)
 $$;
 
--- Top Management comes from the Management levels set inside the app (cfg/roles).
+-- Top Management (and HR, which has the same rights) comes from the Management levels set inside the app (cfg/roles).
 create or replace function public.me_top() returns boolean
 language sql stable security definer set search_path = public as $$
   select me_admin() and coalesce(
-    (select data -> 'users' -> (auth.uid()::text) ->> 'role' from docs where path = 'cfg/roles'), '') = 'top'
+    (select data -> 'users' -> (auth.uid()::text) ->> 'role' from docs where path = 'cfg/roles'), '') in ('top', 'hr')
 $$;
 
 create or replace function public.lvl(req text) returns boolean
