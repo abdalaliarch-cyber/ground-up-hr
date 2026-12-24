@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="config.js?v=my19mwxo"></script><script src="supabase.js?v=my19mwxo"></script><script src="shim.js?v=my19mwxo"></script>
+<meta charset="utf-8"><script src="config.js?v=my1e1o2z"></script><script src="supabase.js?v=my1e1o2z"></script><script src="shim.js?v=my1e1o2z"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ground Up HR</title>
 <meta name="claude:search" content="A staff portal with notices, attendance sign-in, leave requests, personal records and private worker records. Managers post notices with deadlines, assign them to everyone or chosen workers, and send reminders. Workers see a reminder panel with days left or overdue and tap to acknowledge. A team tracker table shows who is pending or overdue. Minimal iOS-style frosted glass panels over a soft colour gradient, with yellow urgent and red overdue markers, like an intranet bulletin board or task reminder portal.">
@@ -180,7 +180,7 @@ footer{background:transparent!important;color:var(--mut)!important;border-top:1p
 @media(prefers-reduced-motion:reduce){.btn,.wc{transition:none}}
 @supports not (backdrop-filter:blur(1px)){:root{--gl:light-dark(rgba(255,255,255,.95),rgba(38,40,48,.95))}}
 @media(max-width:600px){.cert{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:0 0 auto}
+.tabs{max-width:100%;flex-wrap:wrap;overflow:visible;row-gap:2px}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:0 0 auto}
 .ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .ovg .card{margin:0}.ovc{text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}.ovc:hover{transform:translateY(-1px)}
 .big.soon{color:var(--y,#c77700)}.big.od{color:var(--r)}
@@ -2100,5 +2100,5 @@ setInterval(()=>{rHome();},60000);
 </script>
 
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ti,#ca,#bo,#du,#ur,#ack,#lt,#lfr,#lto,#lr,#asite,#qt,#qa,#qd').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script src="staff-logins.js?v=my19mwxo"></script></body>
+<script src="staff-logins.js?v=my1e1o2z"></script></body>
 </html>

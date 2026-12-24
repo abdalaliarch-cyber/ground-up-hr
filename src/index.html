@@ -180,7 +180,7 @@ footer{background:transparent!important;color:var(--mut)!important;border-top:1p
 @media(prefers-reduced-motion:reduce){.btn,.wc{transition:none}}
 @supports not (backdrop-filter:blur(1px)){:root{--gl:light-dark(rgba(255,255,255,.95),rgba(38,40,48,.95))}}
 @media(max-width:600px){.cert{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:0 0 auto}
+.tabs{max-width:100%;flex-wrap:wrap;overflow:visible;row-gap:2px}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:0 0 auto}
 .ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .ovg .card{margin:0}.ovc{text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}.ovc:hover{transform:translateY(-1px)}
 .big.soon{color:var(--y,#c77700)}.big.od{color:var(--r)}
