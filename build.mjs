@@ -25,7 +25,7 @@ html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script src="staff-logins.js
 must('/_blob/', '_blob/', 'file links');
 // 4. wording that only made sense inside Claude
 must('Only you and managers (Editor access) can see this tab; employees (Contributor access) cannot.',
-  'Only managers can see this tab.', 'workers note');
+  'Only management can see this tab.', 'workers note');
 must('Only managers (Editor access) can post.', 'Only managers can post.', 'post note');
 must('Give each person with Editor access a level.', 'Give each manager login a level.', 'levels note');
 must('Managers appear in this list after they open Ground Up HR with Editor access.',
