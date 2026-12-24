@@ -237,10 +237,10 @@
       $('gu-fu').focus();
     } else if (kind === 'change') {
       const first = !!profile?.must_change, staff = String(session?.user?.email || '').endsWith('@' + DOMAIN);
-      box.innerHTML = `<form id="gu-cf">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${first ? t('Set up your login', 'إعداد حسابك') : t('My login', 'حسابي')}</h1><p>${t('Hello', 'مرحباً')} ${esc(profile?.name || '')}. ${first ? t('Choose your own password (at least 8 characters).', 'اختر كلمة مرور خاصة بك (8 أحرف على الأقل).') + (staff ? ' ' + t('You can also change your username.', 'يمكنك أيضاً تغيير اسم المستخدم.') : '') : staff ? t('Change your username or password. Leave the password empty to keep it.', 'غيّر اسم المستخدم أو كلمة المرور. اترك كلمة المرور فارغة للإبقاء عليها.') : t('Change your password.', 'غيّر كلمة المرور.')}</p>
+      box.innerHTML = `<form id="gu-cf">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${first ? t('Set up your login', 'إعداد حسابك') : t('My login', 'حسابي')}</h1><p>${t('Hello', 'مرحباً')} ${esc(profile?.name || '')}. ${first ? t('Choose your own password (at least 6 characters).', 'اختر كلمة مرور خاصة بك (6 أحرف على الأقل).') + (staff ? ' ' + t('You can also change your username.', 'يمكنك أيضاً تغيير اسم المستخدم.') : '') : staff ? t('Change your username or password. Leave the password empty to keep it.', 'غيّر اسم المستخدم أو كلمة المرور. اترك كلمة المرور فارغة للإبقاء عليها.') : t('Change your password.', 'غيّر كلمة المرور.')}</p>
 ${staff ? `<label>${t('Username', 'اسم المستخدم')}<input id="gu-nu" value="${esc(profile?.username || '')}" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>` : `<p>${t('You sign in with', 'تسجّل الدخول بـ')} <b translate="no">${esc(session?.user?.email || '')}</b></p>`}
-<label>${t('New password', 'كلمة المرور الجديدة')}<input id="gu-n1" type="password" autocomplete="new-password" minlength="8" ${first ? 'required' : ''}></label>
-<label>${t('Type it again', 'أعد كتابتها')}<input id="gu-n2" type="password" autocomplete="new-password" minlength="8" ${first ? 'required' : ''}></label>
+<label>${t('New password', 'كلمة المرور الجديدة')}<input id="gu-n1" type="password" autocomplete="new-password" minlength="6" ${first ? 'required' : ''}></label>
+<label>${t('Type it again', 'أعد كتابتها')}<input id="gu-n2" type="password" autocomplete="new-password" minlength="6" ${first ? 'required' : ''}></label>
 <button>${first ? t('Save and continue', 'حفظ ومتابعة') : t('Save', 'حفظ')}</button><div class="msg" role="alert">${esc(msg || '')}</div>${!first ? `<button type="button" class="link" data-gx>${t('Cancel', 'إلغاء')}</button>` : ''}</form>`;
       ($('gu-nu') || $('gu-n1')).focus();
     }
@@ -280,7 +280,7 @@ ${staff ? `<label>${t('Username', 'اسم المستخدم')}<input id="gu-nu" v
       const nu = $('gu-nu') ? $('gu-nu').value.trim().toLowerCase() : null;
       const was = profile.must_change, done = [];
       if (a !== b2) { m.textContent = t('The two passwords do not match.', 'كلمتا المرور غير متطابقتين.'); return; }
-      if (a && a.length < 8) { m.textContent = t('The password must be at least 8 characters.', 'يجب أن تكون كلمة المرور 8 أحرف على الأقل.'); return; }
+      if (a && a.length < 6) { m.textContent = t('The password must be at least 6 characters.', 'يجب أن تكون كلمة المرور 6 أحرف على الأقل.'); return; }
       if (nu !== null && nu !== profile.username) {
         if (!/^[a-z0-9._-]{3,32}$/.test(nu)) { m.textContent = t('Username: 3 to 32 letters, numbers, dots, dashes or underscores, no spaces.', 'اسم المستخدم: من 3 إلى 32 حرفاً أو رقماً أو نقطة أو شرطة، بدون مسافات.'); return; }
         try { await hrCall({ action: 'rename_self', username: nu }); profile.username = nu; done.push(t('username', 'اسم المستخدم')); }

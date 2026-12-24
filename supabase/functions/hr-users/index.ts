@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
 
   let b: any;
   try { b = await req.json(); } catch { return out({ error: "Bad request" }, 400); }
-  const pwOk = (p: string) => p.length >= 8 && p.length <= 72;
+  const pwOk = (p: string) => p.length >= 6 && p.length <= 72;
   const getDefault = async () => {
     const { data } = await admin.from("gu_settings").select("v").eq("k", "default_password").maybeSingle();
     return (data?.v as string) || "";
@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
 
     if (b.action === "set_default") {
       const v = String(b.password ?? "");
-      if (!pwOk(v)) return out({ error: "The starting password must be at least 8 characters." }, 400);
+      if (!pwOk(v)) return out({ error: "The starting password must be at least 6 characters." }, 400);
       await admin.from("gu_settings").upsert({ k: "default_password", v });
       return out({ ok: true });
     }
@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
       if (!USER_RE.test(username)) return out({ error: USER_MSG }, 400);
       if (!name) return out({ error: "Enter the person's name." }, 400);
       const pw = String(b.password ?? "") || await getDefault();
-      if (!pwOk(pw)) return out({ error: "Set the company starting password first (at least 8 characters), or type one." }, 400);
+      if (!pwOk(pw)) return out({ error: "Set the company starting password first (at least 6 characters), or type one." }, 400);
       const { data: exists } = await admin.from("profiles").select("id").eq("username", username).maybeSingle();
       if (exists) return out({ error: "That username is already taken." }, 400);
       const { data: cu, error } = await admin.auth.admin.createUser({
@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
 
     if (b.action === "reset") {
       const pw = String(b.password ?? "") || await getDefault();
-      if (!pwOk(pw)) return out({ error: "Set the company starting password first (at least 8 characters), or type one." }, 400);
+      if (!pwOk(pw)) return out({ error: "Set the company starting password first (at least 6 characters), or type one." }, 400);
       const { error } = await admin.auth.admin.updateUserById(id, { password: pw });
       if (error) return out({ error: error.message }, 400);
       await admin.from("profiles").update({ must_change: true }).eq("id", id);

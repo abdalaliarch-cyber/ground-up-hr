@@ -25,13 +25,13 @@
 <div id="slreq"></div>
 <h3 style="margin:14px 0 6px">Company starting password</h3>
 <p class="ok">Every new login, and every password reset, uses this password unless you type a different one. Each person must choose their own password the first time they sign in, and can change their username too.</p>
-<form id="sldf" class="act" style="gap:8px;flex-wrap:wrap;align-items:center"><input name="dp" minlength="8" maxlength="72" required placeholder="At least 8 characters" autocomplete="off" style="flex:1;min-width:180px"><button class="btn y">Save starting password</button></form>
+<form id="sldf" class="act" style="gap:8px;flex-wrap:wrap;align-items:center"><input name="dp" minlength="6" maxlength="72" required placeholder="At least 6 characters" autocomplete="off" style="flex:1;min-width:180px"><button class="btn y">Save starting password</button></form>
 <h3 style="margin:18px 0 6px">New login</h3>
 <p class="ok">Then link the login in the employee record (Job details, Notice board account).</p>
 <form id="slf" class="g2" style="gap:10px;align-items:end">
 <label>Full name<input name="name" required maxlength="80" placeholder="e.g. Sami Haddad"></label>
 <label>Username<input name="username" required maxlength="32" pattern="[A-Za-z0-9._\\-]{3,32}" placeholder="e.g. sami.haddad or GU-014" autocapitalize="none" spellcheck="false"></label>
-<label>Starting password<input name="password" minlength="8" maxlength="72" placeholder="Company starting password" autocomplete="off"></label>
+<label>Starting password<input name="password" minlength="6" maxlength="72" placeholder="Company starting password" autocomplete="off"></label>
 <label>Access<select name="role">${LV.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
 <label id="sldw" hidden>Department<select name="dept"></select></label>
 <div><button class="btn y">Create login</button></div></form>
@@ -91,7 +91,7 @@
       if (q) { if (confirm(`Reset ${u.name}'s password to the company starting password?`)) await resetTo(u); }
       else if (dz) { await call({ action: 'dismiss', id: u.id }); msg(`Request from ${u.name} dismissed.`); }
       else if (r) {
-        const pw = prompt(`Reset ${u.name}'s password.\nLeave empty to use the company starting password, or type a different one (at least 8 characters).`, '');
+        const pw = prompt(`Reset ${u.name}'s password.\nLeave empty to use the company starting password, or type a different one (at least 6 characters).`, '');
         if (pw !== null) await resetTo(u, pw.trim());
       } else {
         const on = a.dataset.on === '1';
