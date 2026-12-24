@@ -225,7 +225,7 @@
     if (kind === 'config') {
       box.innerHTML = `<form>${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${t('Setup needed', 'الإعداد مطلوب')}</h1><p>${t('Add the Supabase address and key to config.js, then reload.', 'أضف عنوان ومفتاح Supabase إلى config.js ثم أعد التحميل.')}</p></form>`;
     } else if (kind === 'login') {
-      box.innerHTML = `<form id="gu-lf" autocomplete="on">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>Ground Up HR</h1><p>${t('Sign in with the username and password HR gave you.', 'سجّل الدخول باسم المستخدم وكلمة المرور من الموارد البشرية.')}</p>
+      box.innerHTML = `<form id="gu-lf" autocomplete="on">${lang}<span class="brand"><img src="logo.png" alt="Ground Up"></span><h1>${t('Ground Up Portal', 'بوابة جراوند أب')}</h1><p>${t('Sign in with the username and password HR gave you.', 'سجّل الدخول باسم المستخدم وكلمة المرور من الموارد البشرية.')}</p>
 <label>${t('Username', 'اسم المستخدم')}<input id="gu-u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>${t('Password', 'كلمة المرور')}<input id="gu-p" name="password" type="password" autocomplete="current-password" required></label>
 <button id="gu-go">${t('Sign in', 'تسجيل الدخول')}</button><div class="msg" role="alert">${esc(msg || '')}</div><button type="button" class="link" data-gf>${t('Forgot password?', 'نسيت كلمة المرور؟')}</button><p style="margin:6px 0 0;font-size:14px;text-align:center">${t('Looking for a job?', 'تبحث عن وظيفة؟')} <a href="careers.html" style="color:#7a6a4c;font-weight:600;text-decoration:none">${t('Apply on our careers page', 'قدّم عبر صفحة الوظائف')}</a></p></form>`;
