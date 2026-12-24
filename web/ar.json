@@ -52,5 +52,6 @@
  "The document reader could not start. You can type the details yourself.": "تعذّر تشغيل قارئ الوثائق. يمكنك كتابة البيانات بنفسك.",
  "Enter the full name.": "أدخل الاسم الكامل.",
  "Could not save. Check your connection and try again.": "تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.",
- "Only management can see this tab.": "الإدارة فقط يمكنها رؤية هذا القسم."
+ "Only management can see this tab.": "الإدارة فقط يمكنها رؤية هذا القسم.",
+ "Staff portal": "بوابة الموظفين"
 }

@@ -248,7 +248,7 @@ return G;})();
 </div></header>
 
 <main class="w">
-  <h1>Ground Up HR</h1><p id="portalsub" class="sub" style="margin:2px 0 14px" hidden><span class="portal" id="portal"></span> <span id="portaltxt"></span></p>
+  <h1 id="portalh">Staff portal</h1><p id="portalsub" class="sub" style="margin:2px 0 14px" hidden><span class="portal" id="portal" hidden></span><span id="portaltxt"></span></p>
   <p class="sub" id="sum">Loading notices…</p>
 
   <section class="rem" id="rem" hidden>
@@ -1878,7 +1878,7 @@ function apply(){
   if(!GU.me)return;const k=GU.admin?GU.role():'emp',c=CFG[k]||CFG.none,html=document.documentElement;
   html.dataset.role=k;const tabs=$('tabs');if(!tabs)return;
   const set=(el,t)=>{if(el&&el.dataset.lbl!==t){el.dataset.lbl=t;el.textContent=t;}};
-  set($('portal'),c.name);set($('portaltxt'),c.sub);$('portalsub').hidden=false;
+  set($('portal'),c.name);set($('portalh'),c.name);set($('portaltxt'),c.sub);$('portalsub').hidden=false;
   const main=new Map(c.tabs),more=new Map(c.more),sel=tabs.querySelector('[aria-selected="true"]');
   for(const b of [...tabs.children]){const t=b.dataset.t,isM=main.has(t),isX=more.has(t);
     b.hidden=!(isM||(isX&&(open||b===sel)));if(isM)set(b,main.get(t));else if(isX)set(b,more.get(t));}
