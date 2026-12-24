@@ -153,7 +153,8 @@ h1{font-weight:700;letter-spacing:-.025em}h2,.n h3,.wc b{font-weight:600;letter-
 .btn{border-radius:12px;background:var(--acc);color:var(--on);font-weight:600;transition:transform .12s,opacity .12s}
 .btn:active{transform:scale(.97)}
 .btn.y{background:var(--acc);color:var(--on)}
-.btn.g{background:light-dark(#3a3631,#34302b);color:light-dark(#f6f2eb,#efe9df);border:1px solid light-dark(transparent,rgba(217,208,193,.14))}.btn.g:hover{background:light-dark(#2c2925,#3e3a34)}
+/* iOS-style gray buttons: quiet tinted fill, no border */
+.btn.g{background:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));color:var(--ink);border:0;font-weight:500}.btn.g:hover{background:light-dark(rgba(118,118,128,.18),rgba(118,118,128,.32))}.btn.g:active{transform:scale(.97)}
 .btn.s{border-radius:10px}
 .chip{border-radius:999px;border:0;background:var(--con);color:var(--ink);font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
