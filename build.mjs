@@ -20,7 +20,7 @@ must('<meta charset="utf-8">',
   `<meta charset="utf-8"><script src="config.js?v=${V}"></script><script src="supabase.js?v=${V}"></script><script src="shim.js?v=${V}"></script>`,
   'head scripts');
 // 2. HR "Staff logins" card
-html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script src="staff-logins.js?v=${V}"></script></body>`);
+html = html.replace(/<\/body>(?![\s\S]*<\/body>)/, `<script src="staff-logins.js?v=${V}"></script><script src="doc-intake.js?v=${V}"></script></body>`);
 // 3. uploaded files are served by the file helper (sw.js) next to the page
 must('/_blob/', '_blob/', 'file links');
 // 4. wording that only made sense inside Claude
@@ -36,7 +36,7 @@ const add = Object.entries(ar).map(([k, v]) => JSON.stringify(k) + ':' + JSON.st
 must('const D={', 'const D={' + add, 'Arabic dictionary');
 
 writeFileSync(out('index.html'), html);
-for (const f of ['shim.js', 'sw.js', 'staff-logins.js']) copyFileSync(web(f), out(f));
+for (const f of ['shim.js', 'sw.js', 'staff-logins.js', 'doc-intake.js']) copyFileSync(web(f), out(f));
 copyFileSync(src('logo.png'), out('logo.png'));
 copyFileSync(join(root, 'vendor', 'supabase.js'), out('supabase.js'));
 if (!existsSync(out('config.js'))) copyFileSync(web('config.example.js'), out('config.js'));
