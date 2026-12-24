@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="config.js?v=my1h9zbf"></script><script src="supabase.js?v=my1h9zbf"></script><script src="shim.js?v=my1h9zbf"></script>
+<meta charset="utf-8"><script src="config.js?v=my1hbpdk"></script><script src="supabase.js?v=my1hbpdk"></script><script src="shim.js?v=my1hbpdk"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ground Up HR</title>
 <meta name="claude:search" content="A staff portal with notices, attendance sign-in, leave requests, personal records and private worker records. Managers post notices with deadlines, assign them to everyone or chosen workers, and send reminders. Workers see a reminder panel with days left or overdue and tap to acknowledge. A team tracker table shows who is pending or overdue. Minimal iOS-style frosted glass panels over a soft colour gradient, with yellow urgent and red overdue markers, like an intranet bulletin board or task reminder portal.">
@@ -209,7 +209,7 @@ G.sees=u=>G.top()||u===G.me||G.seesW(G.w(u));
 G.seesReg=()=>['top','hr','hod','mgr'].includes(G.role());
 /* departments the signed-in manager can see ('' = no department set) */
 G.inDept=(w,d)=>d==null||d==='*'||(d===''?!(w?.dept&&G.roles.depts.includes(w.dept)):w?.dept===d);
-G.deptsSeen=()=>{const V=G.ws.filter(w=>G.seesW(w)),D=G.roles.depts.filter(d=>G.top()||V.some(w=>w.dept===d));if(V.some(w=>G.inDept(w,'')))D.push('');return D;};
+G.deptsSeen=()=>{const V=G.ws.filter(w=>G.seesW(w)),D=G.roles.depts.filter(d=>G.top()||d===G.dept()&&['hod','mgr'].includes(G.role())||V.some(w=>w.dept===d));if(V.some(w=>G.inDept(w,'')))D.push('');return D;};
 G.deptOpts=(cur,all)=>{const D=G.deptsSeen();return(all&&D.length!==1?'<option value="*">All departments</option>':'')+D.map(d=>`<option value="${d.replace(/"/g,'&quot;')}" ${d===cur?'selected':''}>${d?d.replace(/</g,'&lt;'):'No department'}</option>`).join('');};
 G.steps=(k,u)=>{const R=U(),w=G.w(u),S=[];
   if(k!='rg'&&w?.lineMgr&&w.lineMgr!==u&&R[w.lineMgr]?.role=='line')S.push({l:'line',who:[w.lineMgr]});
@@ -2108,5 +2108,5 @@ setInterval(()=>{rHome();},60000);
 </script>
 
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ti,#ca,#bo,#du,#ur,#ack,#lt,#lfr,#lto,#lr,#asite,#qt,#qa,#qd').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script src="staff-logins.js?v=my1h9zbf"></script><script src="doc-intake.js?v=my1h9zbf"></script><script src="hr-desk.js?v=my1h9zbf"></script></body>
+<script src="staff-logins.js?v=my1hbpdk"></script><script src="doc-intake.js?v=my1hbpdk"></script><script src="hr-desk.js?v=my1hbpdk"></script></body>
 </html>

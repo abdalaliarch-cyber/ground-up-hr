@@ -209,7 +209,7 @@ G.sees=u=>G.top()||u===G.me||G.seesW(G.w(u));
 G.seesReg=()=>['top','hr','hod','mgr'].includes(G.role());
 /* departments the signed-in manager can see ('' = no department set) */
 G.inDept=(w,d)=>d==null||d==='*'||(d===''?!(w?.dept&&G.roles.depts.includes(w.dept)):w?.dept===d);
-G.deptsSeen=()=>{const V=G.ws.filter(w=>G.seesW(w)),D=G.roles.depts.filter(d=>G.top()||V.some(w=>w.dept===d));if(V.some(w=>G.inDept(w,'')))D.push('');return D;};
+G.deptsSeen=()=>{const V=G.ws.filter(w=>G.seesW(w)),D=G.roles.depts.filter(d=>G.top()||d===G.dept()&&['hod','mgr'].includes(G.role())||V.some(w=>w.dept===d));if(V.some(w=>G.inDept(w,'')))D.push('');return D;};
 G.deptOpts=(cur,all)=>{const D=G.deptsSeen();return(all&&D.length!==1?'<option value="*">All departments</option>':'')+D.map(d=>`<option value="${d.replace(/"/g,'&quot;')}" ${d===cur?'selected':''}>${d?d.replace(/</g,'&lt;'):'No department'}</option>`).join('');};
 G.steps=(k,u)=>{const R=U(),w=G.w(u),S=[];
   if(k!='rg'&&w?.lineMgr&&w.lineMgr!==u&&R[w.lineMgr]?.role=='line')S.push({l:'line',who:[w.lineMgr]});
