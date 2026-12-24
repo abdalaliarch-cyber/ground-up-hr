@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="config.js?v=my1i0z7f"></script><script src="supabase.js?v=my1i0z7f"></script><script src="shim.js?v=my1i0z7f"></script>
+<meta charset="utf-8"><script src="config.js?v=my1i4hff"></script><script src="supabase.js?v=my1i4hff"></script><script src="shim.js?v=my1i4hff"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ground Up HR</title>
 <meta name="claude:search" content="A staff portal with notices, attendance sign-in, leave requests, personal records and private worker records. Managers post notices with deadlines, assign them to everyone or chosen workers, and send reminders. Workers see a reminder panel with days left or overdue and tap to acknowledge. A team tracker table shows who is pending or overdue. Minimal iOS-style frosted glass panels over a soft colour gradient, with yellow urgent and red overdue markers, like an intranet bulletin board or task reminder portal.">
@@ -153,7 +153,7 @@ h1{font-weight:700;letter-spacing:-.025em}h2,.n h3,.wc b{font-weight:600;letter-
 .btn{border-radius:12px;background:var(--acc);color:var(--on);font-weight:600;transition:transform .12s,opacity .12s}
 .btn:active{transform:scale(.97)}
 .btn.y{background:var(--acc);color:var(--on)}
-.btn.g{background:var(--con);color:var(--acc);border:0}
+.btn.g{background:light-dark(#3a3631,#34302b);color:light-dark(#f6f2eb,#efe9df);border:1px solid light-dark(transparent,rgba(217,208,193,.14))}.btn.g:hover{background:light-dark(#2c2925,#3e3a34)}
 .btn.s{border-radius:10px}
 .chip{border-radius:999px;border:0;background:var(--con);color:var(--ink);font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -2119,5 +2119,5 @@ setInterval(()=>{rHome();},60000);
 </script>
 
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ti,#ca,#bo,#du,#ur,#ack,#lt,#lfr,#lto,#lr,#asite,#qt,#qa,#qd').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script src="staff-logins.js?v=my1i0z7f"></script><script src="doc-intake.js?v=my1i0z7f"></script><script src="hr-desk.js?v=my1i0z7f"></script></body>
+<script src="staff-logins.js?v=my1i4hff"></script><script src="doc-intake.js?v=my1i4hff"></script><script src="hr-desk.js?v=my1i4hff"></script></body>
 </html>
