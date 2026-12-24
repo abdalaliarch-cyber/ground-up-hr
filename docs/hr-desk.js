@@ -43,7 +43,7 @@
     const box = (t, n, body) => `<div class="card"><h2>${esc(t)}${n ? ` <span class="pill ${n ? 'soon' : ''}">${n}</span>` : ''}</h2>${body}</div>`;
     return `<div id="hrdesk">
 <div class="card"><h2>HR desk</h2><p class="ok">Everything to follow up, worked out from the employee records. Click a name to open the record.</p>
-<div class="act" style="flex-wrap:wrap"><button type="button" class="btn y s" data-hx="add">Add employee</button><button type="button" class="btn s" data-hx="docs">New employee from documents</button><button type="button" class="btn g s" data-hx="board">Post a notice</button><button type="button" class="btn g s" data-hx="att">Attendance report</button><button type="button" class="btn g s" data-hx="req">Letters & certificates</button><button type="button" class="btn g s" data-hx="pay">Payroll</button><button type="button" class="btn g s" data-hx="mgmt">Staff logins</button><button type="button" class="btn g s" data-hx="csv">Copy employee list</button></div></div>
+<div class="act" style="flex-wrap:wrap"><button type="button" class="btn y s" data-hx="add">Add employee</button><button type="button" class="btn s" data-hx="docs">New employee from documents</button><button type="button" class="btn g s" data-hx="vac">Vacancies &amp; careers page</button><button type="button" class="btn g s" data-hx="board">Post a notice</button><button type="button" class="btn g s" data-hx="att">Attendance report</button><button type="button" class="btn g s" data-hx="req">Letters & certificates</button><button type="button" class="btn g s" data-hx="pay">Payroll</button><button type="button" class="btn g s" data-hx="mgmt">Staff logins</button><button type="button" class="btn g s" data-hx="csv">Copy employee list</button></div></div>
 ${box('Documents expired or due in the next 60 days', docs.length, rows(docs, 'Nothing expired or due soon.'))}
 ${box('Contracts ending in the next 60 days', contracts.length, rows(contracts, 'No contracts ending soon.'))}
 ${box('Records with missing details', missing.length, rows(missing, 'Every active employee record is complete.'))}
@@ -71,7 +71,8 @@ ${box('New joiners (last 30 days)', joiners.length, rows(joiners, 'Nobody joined
     if (w) { go('workers'); setTimeout(() => document.querySelector(`#wk [data-w="${CSS.escape(w.dataset.hw)}"]`)?.click(), 300); return; }
     if (!x) return;
     const k = x.dataset.hx;
-    if (k === 'add' || k === 'docs' || k === 'csv') { go('workers'); setTimeout(() => $({ add: 'wadd', docs: 'dinew', csv: 'wcsv' }[k])?.click(), 300); }
+    if (k === 'vac') { go('mgmt'); setTimeout(() => $('vaccard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
+    else if (k === 'add' || k === 'docs' || k === 'csv') { go('workers'); setTimeout(() => $({ add: 'wadd', docs: 'dinew', csv: 'wcsv' }[k])?.click(), 300); }
     else go(k);
   });
   addEventListener('gu-scope', () => setTimeout(render, 300));

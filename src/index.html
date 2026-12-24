@@ -1365,8 +1365,8 @@ function rRev(){
     const miss=(r.missing||[]).length?`<p class="ok"><span class="pill od">Missing files</span> ${r.missing.map(k=>esc(cv?CAN[k]||k:(RD.find(x=>x[0]==k)||[0,k])[1])).join(', ')}</p>`:'';
     const nb=(st.S.length>1?`<span>${GU.prog(st)}${GU.notes(st)}</span>`:'')+(!st.mine?GU.wait(st):`<input class="snote" data-rn="${esc(u)}" placeholder="Note (optional)" aria-label="Note to applicant" maxlength="200"><button class="btn s" data-ra="${esc(u)}">Approve</button><button class="btn g s" data-rd="${esc(u)}">Decline</button>`);
     if(cv){const fl=Object.entries(r.files||{});
-      return`<li style="display:block"><div class="act" style="justify-content:space-between"><span><span class="pill">Job application</span> <b>${esc(r.name||'Unnamed')}</b></span><span class="ok">${esc([r.position,r.phone].filter(Boolean).join(' · '))}</span></div>
-      ${kv([['Position applied for',esc(r.position)],['Years of experience',esc(r.expYears)],['Nationality',esc(r.nationality)],['Current location',esc(r.location)],['Visa status',esc(r.visaStatus)],['Available to start',r.avail?fD(r.avail):''],['Email',esc(r.email)],['Mobile phone',esc(r.phone)]])}
+      return`<li style="display:block"><div class="act" style="justify-content:space-between"><span><span class="pill">Job application</span>${r.public?' <span class="pill ok">Careers page</span>':''} <b>${esc(r.name||'Unnamed')}</b></span><span class="ok">${esc([r.position,r.phone].filter(Boolean).join(' · '))}</span></div>
+      ${kv([['Position applied for',esc(r.position)],['Note',esc(r.note)],['Years of experience',esc(r.expYears)],['Nationality',esc(r.nationality)],['Current location',esc(r.location)],['Visa status',esc(r.visaStatus)],['Available to start',r.avail?fD(r.avail):''],['Email',esc(r.email)],['Mobile phone',esc(r.phone)]])}
       ${fl.length?`<div class="act" style="flex-wrap:wrap;margin-bottom:10px">${fl.map(([k,v])=>/^image\//.test(v.t||'')?`<figure style="margin:0"><img class="th lg" src="${blob(v.id)}" alt="" data-zoom><figcaption class="ok">${esc(CAN[k]||k)}</figcaption></figure>`:`<a class="btn g s" href="${blob(v.id)}" target="_blank" rel="noopener">${esc(CAN[k]||k)}</a>`).join('')}</div>`:''}${miss}
       <div class="act"><select class="rto" data-u="${esc(u)}" aria-label="On approval" ${GU.top()&&st.mine?'':'hidden'}><option value="">Approve only (don't add to records yet)</option><option value="new">Hire: create a new employee record</option></select>${nb}</div></li>`;}
     const match=ws.find(w=>!w.account&&((r.phone&&w.phone&&w.phone.replace(/\D/g,'')===r.phone.replace(/\D/g,''))||(r.name&&w.name&&w.name.trim().toLowerCase()===r.name.trim().toLowerCase())));
@@ -1382,7 +1382,7 @@ async function decide(u,ok){
   const r=regAll[u];if(!r)return;const note=(document.querySelector(`[data-rn="${CSS.escape(u)}"]`)?.value||'').trim();
   const to=document.querySelector(`.rto[data-u="${CSS.escape(u)}"]`)?.value;
   if(ok&&r.kind=='cv'){if(to=='new'){const F=r.files||{},ph={};if(F.passport)ph.passport=F.passport.id;if(F.visa)ph.visa=F.visa.id;if(F.eid)ph.id=F.eid.id;
-      const w={name:r.name,phone:r.phone,email:r.email,nationality:r.nationality,trade:TR.includes(r.position)?r.position:'',title:r.position,status:'Active',account:u,photos:ph,certs:[],updated:Date.now()};
+      const w={name:r.name,phone:r.phone,email:r.email,nationality:r.nationality,trade:TR.includes(r.position)?r.position:'',title:r.position,status:'Active',account:r.public?'':u,photos:ph,certs:[],updated:Date.now()};
       for(const k in w)if(w[k]==null||w[k]==='')delete w[k];await db.collection('workers').add(GU.stamp(w));}}
   else if(ok){const{at,photos,kind,missing,...f}=r;
     if(to){const w=ws.find(x=>x.id===to);const p={...f,account:u,photos:{...(w?.photos||{}),...(photos||{})},updated:Date.now()};await db.doc('workers/'+to).update(p);}

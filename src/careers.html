@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Careers · Ground Up Contracting</title>
+<meta name="description" content="Open jobs at Ground Up Building Contracting. Apply online with your CV.">
+<script src="config.js?v=__V__"></script><script src="supabase.js?v=__V__"></script>
+<style>
+:root{color-scheme:light dark;--sand:#d9d0c1;--bg:light-dark(#f8f6f1,#13120f);--ink:light-dark(#26231e,#f2eee7);--mut:light-dark(#71695c,#aaa294);--gl:light-dark(rgba(255,253,249,.6),rgba(33,31,27,.6));--gb:light-dark(rgba(255,255,255,.75),rgba(217,208,193,.12));--line:light-dark(rgba(80,68,48,.17),rgba(217,208,193,.15));--acc:light-dark(#7a6a4c,#d9d0c1);--on:light-dark(#fff,#1b1813);--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.08),rgba(118,118,128,.18));--ring:light-dark(rgba(122,106,76,.22),rgba(217,208,193,.28));--r:light-dark(#c4372b,#ff6b5e);--ok:light-dark(#1d7a35,#30d158);--hi:inset 0 1px 0 light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));--sh:0 1px 2px light-dark(rgba(60,48,28,.05),rgba(0,0,0,.3)),0 12px 32px light-dark(rgba(60,48,28,.08),rgba(0,0,0,.35))}
+:root{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(70vw 60vh at 0% 0%,light-dark(rgba(217,208,193,.55),rgba(217,208,193,.10)),transparent 70%),radial-gradient(55vw 55vh at 100% 15%,light-dark(rgba(196,178,146,.22),rgba(160,140,105,.10)),transparent 70%),radial-gradient(70vw 55vh at 60% 100%,light-dark(rgba(217,208,193,.38),rgba(217,208,193,.07)),transparent 70%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+:root[dir=rtl] body{font-family:"IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif}
+.w{max-width:880px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:var(--gl);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:0 1px 0 var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.brand{display:inline-block;width:200px;height:36px;overflow:hidden;direction:ltr;flex:none}.brand img{height:150px;width:auto;margin:-63.5px 0 0 -40.6px;display:block}
+:root:not([data-mode=dark]) .brand img{filter:brightness(.62) contrast(1.4)}
+.seg{display:inline-flex;background:var(--fill);border-radius:12px;padding:3px}.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--mut);padding:6px 11px;border-radius:9px;cursor:pointer}.seg button[aria-pressed=true]{background:light-dark(#fff,rgba(92,86,77,.85));color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;line-height:1.08;margin:34px 0 8px}
+.sub{color:var(--mut);margin:0 0 22px;font-size:16px}
+.card{background:var(--gl);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid var(--gb);border-radius:22px;box-shadow:var(--hi),var(--sh);padding:20px 22px;margin-bottom:14px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.job h3{margin:0 0 4px;font-size:18px;letter-spacing:-.015em}.job p{margin:0;color:var(--mut);font-size:14px}.job .d{margin-top:8px;color:var(--ink);font-size:15px;white-space:pre-wrap}
+.pill{display:inline-block;border-radius:999px;background:var(--fill);padding:2px 10px;font-size:12.5px;font-weight:600;margin-inline-end:6px;color:var(--ink)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:10px 18px;background:var(--acc);color:var(--on);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px light-dark(rgba(122,106,76,.22),rgba(0,0,0,.25));transition:transform .12s,filter .15s}.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.6}
+.btn.g{background:var(--fill);color:var(--ink);box-shadow:none}
+h2{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
+form .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;color:inherit;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:var(--fill2);transition:background .15s,box-shadow .15s,border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;background:light-dark(#fff,rgba(44,41,36,.9));border-color:var(--acc);box-shadow:0 0 0 4px var(--ring)}
+textarea{min-height:96px;resize:vertical}
+input[type=file]{padding:8px;font-size:14px}
+.req{color:var(--r)}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:500}.msg.err{color:var(--r)}.msg.ok{color:var(--ok)}
+.done{text-align:center;padding:34px 22px}.done b{display:block;font-size:22px;margin-bottom:6px}
+.empty{color:var(--mut)}
+footer{color:var(--mut);font-size:14px;margin:40px 0 30px;border-top:1px solid var(--line);padding-top:16px}footer a{color:var(--acc);text-decoration:none}
+[hidden]{display:none!important}
+</style>
+<script>{let m='light';try{m=localStorage.getItem('gu-mode')||'light'}catch{}document.documentElement.dataset.mode=m;}</script>
+</head>
+<body>
+<header><div class="w"><a href="./" aria-label="Ground Up Contracting"><span class="brand"><img src="logo.png" alt="Ground Up Contracting"></span></a>
+<div class="tools"><div class="seg" id="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="ar" lang="ar">عربي</button></div><div class="seg" id="mode"><button type="button" data-m="light" data-t="Light">Light</button><button type="button" data-m="dark" data-t="Dark">Dark</button></div></div></div></header>
+<main class="w">
+<h1 data-t="Careers at Ground Up">Careers at Ground Up</h1>
+<p class="sub" data-t="Join our team. Pick an open job below, or send a general application. HR reviews every application and will contact you.">Join our team. Pick an open job below, or send a general application. HR reviews every application and will contact you.</p>
+<div id="jobs"><p class="empty" data-t="Loading jobs…">Loading jobs…</p></div>
+
+<h2 id="applyh" data-t="Apply">Apply</h2>
+<div class="card" id="applyc">
+<form id="af" novalidate>
+<fieldset><legend data-t="Job">Job</legend><div class="g2">
+<label><span><span data-t="Job you are applying for">Job you are applying for</span> <span class="req">*</span></span><select name="position" id="pos" required></select></label>
+<label><span data-t="Years of experience">Years of experience</span><input name="expYears" type="number" min="0" max="60" inputmode="numeric"></label>
+<label><span data-t="Available to start">Available to start</span><input name="avail" type="date"></label>
+</div></fieldset>
+<fieldset><legend data-t="Your details">Your details</legend><div class="g2">
+<label><span><span data-t="Full name">Full name</span> <span class="req">*</span></span><input name="name" required maxlength="80" autocomplete="name"></label>
+<label><span><span data-t="Mobile phone">Mobile phone</span> <span class="req">*</span></span><input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+<label><span><span data-t="Email">Email</span> <span class="req">*</span></span><input name="email" type="email" required maxlength="100" autocomplete="email"></label>
+<label><span data-t="Nationality">Nationality</span><input name="nationality" maxlength="60"></label>
+<label><span data-t="Current location (city, country)">Current location (city, country)</span><input name="location" maxlength="80"></label>
+<label><span data-t="Visa status">Visa status</span><select name="visaStatus" id="vs"></select></label>
+</div></fieldset>
+<fieldset><legend data-t="Attachments">Attachments</legend><div class="g2">
+<label><span><span data-t="CV / résumé (PDF or photo)">CV / résumé (PDF or photo)</span> <span class="req">*</span></span><input type="file" data-k="cv" accept="application/pdf,image/*" required></label>
+<label><span data-t="Passport copy (photo page)">Passport copy (photo page)</span><input type="file" data-k="passport" accept="application/pdf,image/*"></label>
+<label><span data-t="Passport-size photo">Passport-size photo</span><input type="file" data-k="photo" accept="image/*"></label>
+<label><span data-t="Certificates (optional)">Certificates (optional)</span><input type="file" data-k="certs" accept="application/pdf,image/*"></label>
+</div></fieldset>
+<label><span data-t="Anything else HR should know (optional)">Anything else HR should know (optional)</span><textarea name="note" maxlength="1000"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="hp" tabindex="-1" autocomplete="off"></label></div>
+<p style="margin:16px 0 0"><button class="btn" id="send" type="submit" data-t="Send application">Send application</button></p>
+<p class="msg" id="msg" role="status"></p>
+<p class="empty" style="font-size:13px;margin:6px 0 0" data-t="PDF or photo, up to 10 MB each. Your details are only seen by Ground Up HR and management.">PDF or photo, up to 10 MB each. Your details are only seen by Ground Up HR and management.</p>
+</form>
+</div>
+<div class="card done" id="donec" hidden><b data-t="Application sent">Application sent</b><span data-t="Thank you. HR will review it and contact you by phone or email.">Thank you. HR will review it and contact you by phone or email.</span><p><button class="btn g" type="button" id="again" data-t="Send another application">Send another application</button></p></div>
+
+<footer><span data-t="Ground Up Building Contracting L.L.C S.O.C">Ground Up Building Contracting L.L.C S.O.C</span> · <a href="https://groundupuae.com/" rel="noopener">groundupuae.com</a> · <a href="./" data-t="Staff sign in">Staff sign in</a></footer>
+</main>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),H=document.documentElement,C=window.GU_CONFIG||{};
+const sb=window.supabase&&C.url?window.supabase.createClient(C.url,C.key,{auth:{persistSession:false,autoRefreshToken:false}}):null;
+const TR=['Labourer','Mason','Carpenter','Steel fixer','Electrician','Plumber','Painter','Welder','Scaffolder','Driver','Equipment operator','Foreman','Engineer','Supervisor','Safety officer','Admin','Other'];
+const VS=['','Outside the UAE','Visit visa','Employment visa (current employer)','Residence visa (family)','Cancelled / in grace period','Other'];
+const AR={"Light":"فاتح","Dark":"داكن","Careers at Ground Up":"الوظائف في جراوند أب","Join our team. Pick an open job below, or send a general application. HR reviews every application and will contact you.":"انضم إلى فريقنا. اختر وظيفة متاحة أدناه أو أرسل طلباً عاماً. تراجع الموارد البشرية كل طلب وستتواصل معك.","Loading jobs…":"جارٍ تحميل الوظائف…","Apply":"قدّم الآن","Job":"الوظيفة","Job you are applying for":"الوظيفة المطلوبة","Years of experience":"سنوات الخبرة","Available to start":"متاح للبدء من","Your details":"بياناتك","Full name":"الاسم الكامل","Mobile phone":"رقم الجوال","Email":"البريد الإلكتروني","Nationality":"الجنسية","Current location (city, country)":"الموقع الحالي (المدينة، الدولة)","Visa status":"حالة التأشيرة","Attachments":"المرفقات","CV / résumé (PDF or photo)":"السيرة الذاتية (PDF أو صورة)","Passport copy (photo page)":"نسخة جواز السفر (صفحة الصورة)","Passport-size photo":"صورة شخصية","Certificates (optional)":"الشهادات (اختياري)","Anything else HR should know (optional)":"معلومات إضافية للموارد البشرية (اختياري)","Send application":"إرسال الطلب","PDF or photo, up to 10 MB each. Your details are only seen by Ground Up HR and management.":"PDF أو صورة، حتى 10 ميغابايت لكل ملف. بياناتك تطّلع عليها الموارد البشرية والإدارة فقط.","Application sent":"تم إرسال الطلب","Thank you. HR will review it and contact you by phone or email.":"شكراً لك. ستراجع الموارد البشرية طلبك وتتواصل معك هاتفياً أو بالبريد.","Send another application":"إرسال طلب آخر","Ground Up Building Contracting L.L.C S.O.C":"جراوند أب للمقاولات ش.ذ.م.م","Staff sign in":"دخول الموظفين","Open jobs":"الوظائف المتاحة","No open jobs right now. You can still send a general application below.":"لا توجد وظائف متاحة حالياً. يمكنك إرسال طلب عام أدناه.","Apply for this job":"قدّم على هذه الوظيفة","Choose…":"اختر…","General application:":"طلب عام:","Uploading your files…":"جارٍ رفع الملفات…","Sending…":"جارٍ الإرسال…","Fill in the fields marked *.":"يرجى تعبئة الحقول المعلّمة بـ *.","Please attach your CV.":"يرجى إرفاق السيرة الذاتية.","A file is over 10 MB. Please choose a smaller one.":"أحد الملفات أكبر من 10 ميغابايت. اختر ملفاً أصغر.","Use a PDF or a photo (JPG, PNG, WEBP, HEIC).":"استخدم ملف PDF أو صورة (JPG أو PNG أو WEBP أو HEIC).","Could not send. Check your internet and try again.":"تعذّر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.","Outside the UAE":"خارج الإمارات","Visit visa":"تأشيرة زيارة","Employment visa (current employer)":"تأشيرة عمل (صاحب العمل الحالي)","Residence visa (family)":"إقامة (عائلية)","Cancelled / in grace period":"ملغاة / فترة سماح","Other":"أخرى","Labourer":"عامل","Mason":"بنّاء","Carpenter":"نجّار","Steel fixer":"حدّاد مسلح","Electrician":"كهربائي","Plumber":"سبّاك","Painter":"دهّان","Welder":"لحّام","Scaffolder":"عامل سقالات","Driver":"سائق","Equipment operator":"مشغّل معدات","Foreman":"رئيس عمال","Engineer":"مهندس","Supervisor":"مشرف","Safety officer":"مسؤول سلامة","Admin":"إداري","Please fill in your name, mobile, email and the job you are applying for.":"يرجى تعبئة الاسم والجوال والبريد والوظيفة المطلوبة.","Please enter a valid email address.":"يرجى إدخال بريد إلكتروني صحيح.","Too many applications right now. Please try again in an hour.":"عدد كبير من الطلبات حالياً. حاول مرة أخرى بعد ساعة.","You have already applied today. HR will contact you.":"لقد قدّمت اليوم بالفعل. ستتواصل معك الموارد البشرية."};
+let lang='en';try{lang=localStorage.getItem('gu-lang')==='ar'?'ar':'en'}catch{}
+const t=s=>lang==='ar'&&AR[s]||s,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let jobs=[];
+function paint(){H.lang=lang;H.dir=lang==='ar'?'rtl':'ltr';for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
+  for(const b of document.querySelectorAll('#mode button'))b.setAttribute('aria-pressed',b.dataset.m===H.dataset.mode);
+  const vs=$('vs'),vv=vs.value;vs.innerHTML=VS.map(v=>`<option value="${esc(v)}">${v?esc(t(v)):esc(t('Choose…'))}</option>`).join('');vs.value=vv;
+  const ps=$('pos'),pv=ps.value;ps.innerHTML=`<option value="">${esc(t('Choose…'))}</option>`+(jobs.length?`<optgroup label="${esc(t('Open jobs'))}">${jobs.map(j=>`<option value="job:${esc(j.id)}">${esc(j.title)}</option>`).join('')}</optgroup>`:'')+`<optgroup label="${esc(t('General application:'))}">${TR.map(r=>`<option value="${esc(r)}">${esc(t(r))}</option>`).join('')}</optgroup>`;ps.value=pv;
+  $('jobs').innerHTML=jobs.length?`<h2 style="margin-top:6px">${esc(t('Open jobs'))}</h2>`+jobs.map(j=>`<div class="card job"><div><h3>${esc(j.title)}</h3><p>${[j.dept,j.location,j.type].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</p>${j.desc?`<div class="d">${esc(j.desc)}</div>`:''}</div><button class="btn" type="button" data-job="${esc(j.id)}">${esc(t('Apply for this job'))}</button></div>`).join(''):`<div class="card empty">${esc(t('No open jobs right now. You can still send a general application below.'))}</div>`;}
+$('lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('gu-lang',lang)}catch{}paint();});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;H.dataset.mode=b.dataset.m;try{localStorage.setItem('gu-mode',b.dataset.m)}catch{}paint();});
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(!b)return;$('pos').value='job:'+b.dataset.job;$('applyh').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.querySelector('#af [name=name]').focus(),400);});
+const msg=(s,ok)=>{const m=$('msg');m.textContent=s?t(s):'';m.className='msg'+(s?(ok?' ok':' err'):'');};
+const EXT={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heic'};
+$('af').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return msg('Could not send. Check your internet and try again.');
+  const f=e.target,fd=new FormData(f),o={};for(const k of ['name','phone','email','nationality','location','visaStatus','expYears','avail','note','hp'])o[k]=String(fd.get(k)||'').trim();
+  const pv=String(fd.get('position')||'');if(pv.startsWith('job:')){const j=jobs.find(x=>'job:'+x.id===pv);o.position=j?.title||'';o.jobId=j?.id||'';}else o.position=pv;
+  if(!o.name||!o.phone||!o.email||!o.position)return msg('Fill in the fields marked *.');
+  const files=[...f.querySelectorAll('input[type=file]')].filter(i=>i.files[0]);
+  if(!files.some(i=>i.dataset.k==='cv'))return msg('Please attach your CV.');
+  for(const i of files){const x=i.files[0];if(x.size>10*1024*1024)return msg('A file is over 10 MB. Please choose a smaller one.');if(!EXT[x.type])return msg('Use a PDF or a photo (JPG, PNG, WEBP, HEIC).');}
+  const btn=$('send');btn.disabled=true;
+  try{o.files={};if(files.length)msg('Uploading your files…',true);
+    for(const i of files){const x=i.files[0],id=`apply/${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(2)).join('').slice(0,12)}.${EXT[x.type]}`;
+      const {error}=await sb.storage.from('files').upload(id,x,{contentType:x.type,upsert:false});if(error)throw error;o.files[i.dataset.k]={id,t:x.type};}
+    msg('Sending…',true);const {error}=await sb.rpc('gu_apply',{p:o});if(error)throw error;
+    f.reset();msg('');$('applyc').hidden=true;$('donec').hidden=false;$('donec').scrollIntoView({behavior:'smooth',block:'center'});}
+  catch(err){const m=String(err?.message||'');msg(/Please|Too many|already applied|valid email/.test(m)?m:'Could not send. Check your internet and try again.');}
+  finally{btn.disabled=false;}});
+$('again').addEventListener('click',()=>{$('donec').hidden=true;$('applyc').hidden=false;paint();});
+paint();
+if(sb)sb.rpc('gu_jobs').then(({data})=>{jobs=Array.isArray(data)?data.filter(j=>j&&j.id&&j.title):[];paint();},()=>paint());
+})();
+</script>
+</body>
+</html>
