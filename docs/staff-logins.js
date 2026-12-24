@@ -24,7 +24,7 @@
     c.innerHTML = `<h2>Staff logins</h2>
 <div id="slreq"></div>
 <h3 style="margin:14px 0 6px">Company starting password</h3>
-<p class="ok">Every new login, and every password reset, uses this password unless you type a different one. Each person must choose their own password the first time they sign in, and can change their username too.</p>
+<p class="ok">Every new login, and every password reset, uses this password unless you type a different one. People can change their own password or username later with My login.</p>
 <form id="sldf" class="act" style="gap:8px;flex-wrap:wrap;align-items:center"><input name="dp" minlength="6" maxlength="72" required placeholder="At least 6 characters" autocomplete="off" style="flex:1;min-width:180px"><button class="btn y">Save starting password</button></form>
 <h3 style="margin:18px 0 6px">New login</h3>
 <p class="ok">Then link the login in the employee record (Job details, Notice board account).</p>
@@ -44,7 +44,7 @@
   function renderReq() {
     const r = $('slreq'); if (r) r.innerHTML = !requests.length ? '' : `<div class="card" style="margin:8px 0;border:1px solid rgba(255,149,0,.5)"><h3 style="margin:0 0 6px">Forgot password requests</h3>
 <table class="stack"><tbody>${requests.map(q => `<tr><td>${esc(q.name)} <span class="ok" translate="no">(${esc(q.username)})</span></td><td>${fmt(q.at)}</td><td><span class="act" style="flex-wrap:wrap"><button type="button" class="btn y s" data-slq="${esc(q.id)}">Reset to starting password</button><button type="button" class="btn g s" data-sld="${esc(q.id)}">Dismiss</button></span></td></tr>`).join('')}</tbody></table>
-<p class="ok">After the reset, tell the person to sign in with their username and the company starting password. They will then choose a new one.</p></div>`;
+<p class="ok">After the reset, the person signs in with their username and the company starting password.</p></div>`;
     banner();
   }
   function banner() {
@@ -75,7 +75,7 @@
   const resetTo = async (u, custom) => {
     if (!custom && !defPw) { msg('Save the company starting password first.'); $('sldf')?.querySelector('[name=dp]')?.focus(); return false; }
     await call({ action: 'reset', id: u.id, password: custom || '' });
-    msg(`Password reset for ${u.name}. They sign in with username ${u.username} and ${custom ? 'the password you typed' : 'the company starting password'}, then choose a new one.`);
+    msg(`Password reset for ${u.name}. They sign in with username ${u.username} and ${custom ? 'the password you typed' : 'the company starting password'}.`);
     return true;
   };
 

@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
       });
       if (error || !cu?.user) return out({ error: error?.message || "Could not create the login." }, 400);
       const id = cu.user.id, manager = !!b.manager;
-      await admin.from("profiles").insert({ id, username, name, is_admin: manager, active: true, must_change: true });
+      await admin.from("profiles").insert({ id, username, name, is_admin: manager, active: true, must_change: false });
       await admin.from("docs").upsert({ path: `acks/${id}`, data: { ids: {}, display: name } });
       if (manager) {
         roles.users = roles.users || {};
@@ -133,7 +133,7 @@ Deno.serve(async (req) => {
       if (!pwOk(pw)) return out({ error: "Set the company starting password first (at least 6 characters), or type one." }, 400);
       const { error } = await admin.auth.admin.updateUserById(id, { password: pw });
       if (error) return out({ error: error.message }, 400);
-      await admin.from("profiles").update({ must_change: true }).eq("id", id);
+      await admin.from("profiles").update({ must_change: false }).eq("id", id);
       await admin.from("docs").delete().eq("path", `pwreq/${id}`);
       return out({ ok: true });
     }
