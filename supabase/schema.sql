@@ -84,17 +84,45 @@ language sql stable security definer set search_path = public as $$
     else false end
 $$;
 
-create or replace function public.can(p_col text, p_did text, p_op text) returns boolean
+-- Department limits: a manager sees an employee's record and that person's data only when the
+-- employee is in their department (Head of Department, Department manager), reports to them
+-- (Line manager), or is themself. Top Management and HR see everyone.
+create or replace function public.me_role() returns text
+language sql stable security definer set search_path = public as $$
+  select coalesce((select data -> 'users' -> (auth.uid()::text) ->> 'role' from docs where path = 'cfg/roles'), '')
+$$;
+create or replace function public.me_dept() returns text
+language sql stable security definer set search_path = public as $$
+  select coalesce((select data -> 'users' -> (auth.uid()::text) ->> 'dept' from docs where path = 'cfg/roles'), '')
+$$;
+-- w = an employee record
+create or replace function public.sees_w(w jsonb) returns boolean
+language sql stable security definer set search_path = public as $$
+  select me_top() or (me_admin() and w is not null and (
+       w ->> 'account' = auth.uid()::text
+    or (me_role() in ('hod', 'mgr') and me_dept() <> '' and w ->> 'dept' = me_dept())
+    or (me_role() = 'line' and w ->> 'lineMgr' = auth.uid()::text)))
+$$;
+-- uid = a person's login id (their attendance, leave, requests…)
+create or replace function public.sees_u(uid text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select me_top() or uid = auth.uid()::text
+    or exists (select 1 from docs where col = 'workers' and data ->> 'account' = uid and sees_w(data))
+$$;
+
+create or replace function public.can(p_col text, p_did text, p_op text, p_data jsonb) returns boolean
 language sql stable security definer set search_path = public as $$
   select case
     -- only Top Management may change management levels
     when p_col = 'cfg' and p_did = 'roles' and p_op = 'w' then me_top()
-    else coalesce(
-      (select case when p_op = 'r' then lvl(rd) else lvl(wr) end
-         from rules where col = p_col and self and p_did = auth.uid()::text),
-      (select case when p_op = 'r' then lvl(rd) else lvl(wr) end
-         from rules where col = p_col and not self),
-      false)
+    when exists (select 1 from rules where col = p_col and self) and p_did = auth.uid()::text
+      then (select case when p_op = 'r' then lvl(rd) else lvl(wr) end from rules where col = p_col and self)
+    else coalesce((select case when p_op = 'r' then lvl(rd) else lvl(wr) end from rules where col = p_col and not self), false)
+      and case
+        when p_col = 'workers' then sees_w(p_data)
+        when p_col = 'letters' then sees_w((select data from docs where path = 'workers/' || coalesce(p_data ->> 'wid', '')))
+        when p_col in ('att', 'leave', 'leavedec', 'mine', 'subs', 'subdec', 'reqs', 'reqdec', 'myassets') then sees_u(p_did)
+        else true end
   end
 $$;
 
@@ -122,12 +150,12 @@ drop policy if exists docs_read   on public.docs;
 drop policy if exists docs_insert on public.docs;
 drop policy if exists docs_update on public.docs;
 drop policy if exists docs_delete on public.docs;
-create policy docs_read   on public.docs for select to authenticated using (can(col, did, 'r'));
+create policy docs_read   on public.docs for select to authenticated using (can(col, did, 'r', data));
 create policy docs_insert on public.docs for insert to authenticated
-  with check (can(split_part(path, '/', 1), split_part(path, '/', 2), 'w'));
+  with check (can(split_part(path, '/', 1), split_part(path, '/', 2), 'w', data));
 create policy docs_update on public.docs for update to authenticated
-  using (can(col, did, 'w')) with check (can(col, did, 'w'));
-create policy docs_delete on public.docs for delete to authenticated using (can(col, did, 'w'));
+  using (can(col, did, 'w', data)) with check (can(col, did, 'w', data));
+create policy docs_delete on public.docs for delete to authenticated using (can(col, did, 'w', data));
 
 -- Everyone signed in may see names (to show who sent what); nobody changes profiles directly.
 drop policy if exists profiles_read on public.profiles;
@@ -156,7 +184,8 @@ language sql security definer set search_path = public as $$
 $$;
 
 grant execute on function public.doc_update(text, jsonb), public.password_changed(),
-  public.me_active(), public.me_admin(), public.me_top(), public.lvl(text), public.can(text, text, text) to authenticated;
+  public.me_active(), public.me_admin(), public.me_top(), public.lvl(text), public.me_role(), public.me_dept(), public.sees_w(jsonb),
+  public.sees_u(text), public.can(text, text, text, jsonb) to authenticated;
 
 -- ============ 4. Live updates ============
 do $$ begin
